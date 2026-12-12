@@ -95,6 +95,10 @@ most in the FAQ, the privacy rows and `/privacy`.
   height of the first line, not on the line box. A fixed-pixel icon next to a heading
   that scales needs a different nudge at every breakpoint, which is how it ends up
   looking off.
+- **`public/og.png`, the shared banner, is a picture with the price, the headline and the hero
+  menu in it,** so it goes stale when any of them changes. It said $14 for two days after the
+  price went up. Redraw it at 1200x630 and raise the `?v=` in `Base.astro`, or X, Slack and
+  Reddit keep showing the old one.
 
 ## Claims about the app
 
