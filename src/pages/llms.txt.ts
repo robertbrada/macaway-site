@@ -56,5 +56,9 @@ can type it. Turning unlocking off deletes the password.
 - Support: ${CONTACT_EMAIL}
 `;
 
+// Served as a static file, which loses this charset, so a browser shows a no-break space as
+// "Â ". Plain spaces keep the file ASCII.
 export const GET: APIRoute = () =>
-  new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  new Response(body.replaceAll('\u00a0', ' '), {
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
