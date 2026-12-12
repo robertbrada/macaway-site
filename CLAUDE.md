@@ -84,6 +84,9 @@ most in the FAQ, the privacy rows and `/privacy`.
   paint, and once the picture is in view adds `shown`, `open` and `on` to `data-stage`; the
   CSS hangs off those. Without the script, or with reduced motion, the picture is simply there,
   on.
+- **The snow on the Christmas price is the only other thing that moves,** and only until
+  1 February. It falls in the price panel and is gone before the facts. With reduced motion
+  the flakes stand still.
 - **`mailto:` on phones only.** On a desktop it opens a mail client plenty of people have
   never set up, so there the address is plain text to read and copy; under 720px it
   becomes a tappable link. `src/components/CopyEmail.astro` does both, and the address

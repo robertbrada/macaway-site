@@ -8,6 +8,9 @@
   "vars": {
     // Live. Swap together with the secret key, or /buy asks one mode for the other's price.
     "CHECKOUT_PRICE_ID": "price_1UloRlGgMwqVpLzKb5eVEF8f",
+    // The Christmas price. Ends at the end of 31 January in California; the page reads the same
+    // dates from src/lib/pricing.ts, so remove both on 1 February.
+    "CHECKOUT_DISCOUNT": { "coupon": "christmas-2026", "endsAt": "2027-02-01T08:00:00Z" },
     "LICENCE_EMAIL_FROM": "MacAway <keys@macaway.app>",
     "SUPPORT_EMAIL": "support@macaway.app"
   }

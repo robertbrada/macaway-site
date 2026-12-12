@@ -14,6 +14,8 @@ import {
   APP_VERSION,
   BUY_PATH,
   CHECKOUT_OPEN,
+  CHRISTMAS,
+  CHRISTMAS_PRICE,
   PRICE,
   PRICE_USD,
   REFUND_DAYS,
@@ -31,7 +33,11 @@ const places = [
 const trialStops = [
   { when: 'Today', line: `Download MacAway and use it free for ${TRIAL_DAYS} days. No card needed.` },
   { when: `Day ${TRIAL_DAYS}`, line: 'MacAway stops locking and tells you.' },
-  { when: 'When you are ready', line: `Buy it once for ${PRICE} and keep it forever.` },
+  {
+    when: 'When you are ready',
+    line: `Buy it once for ${PRICE} and keep it forever.`,
+    christmas: `Christmas price: ${CHRISTMAS_PRICE} until\u00a0${CHRISTMAS.until}`,
+  },
 ];
 
 // What people ask before they buy, and what they asked on Reddit about how it behaves. The
@@ -84,7 +90,7 @@ const questions = [
   },
   {
     question: `What happens after the ${TRIAL_DAYS} free days?`,
-    answer: `MacAway stops locking and tells you. Buy it once for ${PRICE} to keep it. Nothing renews, so there is nothing to cancel.`,
+    answer: `MacAway stops locking and tells you. Buy it once for ${PRICE} to keep it. Until ${CHRISTMAS.until} it costs ${CHRISTMAS_PRICE}. Nothing renews, so there is nothing to cancel.`,
   },
   {
     question: 'Can I use it on more than one Mac?',
@@ -104,6 +110,20 @@ const facts = [
   'For all your Macs',
   `Full refund within ${REFUND_DAYS} days`,
   'Secure checkout with Stripe and Apple\u00a0Pay',
+];
+
+// Near flakes are bigger, brighter and faster. `rest` is where each one stays with reduced motion.
+const snowflakes = [
+  { x: 86, size: 20, seconds: 11, start: 2, opacity: 0.6, rest: 12 },
+  { x: 72, size: 12, seconds: 14, start: 9, opacity: 0.38, rest: 28 },
+  { x: 95, size: 9, seconds: 16, start: 5, opacity: 0.3, rest: 40 },
+  { x: 62, size: 8, seconds: 17, start: 13, opacity: 0.22, rest: 4 },
+  { x: 80, size: 14, seconds: 12, start: 6, opacity: 0.45, rest: 56 },
+  { x: 58, size: 10, seconds: 15, start: 1, opacity: 0.25, rest: 46 },
+  { x: 90, size: 7, seconds: 18, start: 15, opacity: 0.18, rest: 64 },
+  { x: 66, size: 3, seconds: 19, start: 4, opacity: 0.35, rest: 20 },
+  { x: 92, size: 2.5, seconds: 21, start: 11, opacity: 0.3, rest: 30 },
+  { x: 76, size: 2, seconds: 20, start: 17, opacity: 0.25, rest: 6 },
 ];
 
 const steps = [
@@ -337,17 +357,59 @@ const structuredData = {
               <li>
                 <span class="when">{stop.when}</span>
                 <span class="what">{stop.line}</span>
+                {stop.christmas && (
+                  <span class="christmas-line">
+                    <span aria-hidden="true">🎄</span>
+                    <span>{stop.christmas}</span>
+                  </span>
+                )}
               </li>
             ))
           }
         </ol>
       </div>
 
-      <div class="price-panel">
-        <p class="price">
-          <span class="amount">{PRICE}</span>
-          <span class="per">one-time payment</span>
+      <div class="price-panel christmas">
+        <div class="snow" aria-hidden="true">
+          {
+            snowflakes.map((flake) => (
+              <span
+                class="fall"
+                style={`--x:${flake.x}%; --size:${flake.size}px; --seconds:${flake.seconds}s; --start:-${flake.start}s; --opacity:${flake.opacity}; --rest:${flake.rest}%`}
+              >
+                {flake.size < 5 ? (
+                  <i class="flake dot" />
+                ) : (
+                  <svg class="flake" viewBox="0 0 24 24">
+                    <use href="#flake" />
+                  </svg>
+                )}
+              </span>
+            ))
+          }
+        </div>
+
+        <p class="offer-tag">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <symbol id="flake" viewBox="0 0 24 24">
+              <path
+                d="M12 21.5 12 2.5M3.77 16.75 20.23 7.25M3.77 7.25 20.23 16.75M13.91 3.89 12 5.8 10.09 3.89M5.93 6.29 6.63 8.9 4.02 9.6M4.02 14.4 6.63 15.1 5.93 17.71M10.09 20.11 12 18.2 13.91 20.11M18.07 17.71 17.37 15.1 19.98 14.4M19.98 9.6 17.37 8.9 18.07 6.29"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </symbol>
+            <use href="#flake" />
+          </svg>
+          Christmas price · {CHRISTMAS.percentOff}% off
         </p>
+        <p class="price">
+          <span class="amount">{CHRISTMAS_PRICE}</span>
+          <s class="was">{PRICE}</s>
+        </p>
+        <p class="terms">One-time payment. <span>This price ends on {CHRISTMAS.until}.</span></p>
 
         <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
 
@@ -826,6 +888,14 @@ const structuredData = {
     color: var(--ink-muted);
   }
 
+  /* A wrapped second line starts under the words, not under the tree. */
+  .christmas-line {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+
   /* Dark, like the app's own menu, so the price reads as the one thing to act on. */
   .price-panel {
     padding: clamp(1.75rem, 4vw, 2.5rem);
@@ -850,8 +920,108 @@ const structuredData = {
     font-variant-numeric: tabular-nums;
   }
 
-  .per {
+  /* The Christmas price: snow falls down the side the price leaves empty, and is gone before
+     the facts. */
+  .christmas {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .snow {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(28rem, 70%);
+    overflow: hidden;
+    border-radius: inherit;
+    color: #fff;
+    mask-image: linear-gradient(#000 35%, transparent);
+  }
+
+  /* Each flake hangs just above a column as tall as the snow, because a transform can only
+     measure its own element: moving the column by its own height carries the flake through. */
+  .fall {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--size);
+    height: 100%;
+    margin-left: calc(var(--size) / -2);
+    transform: translateY(var(--rest));
+  }
+
+  .flake {
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    margin-top: calc(var(--size) * -1);
+    opacity: var(--opacity);
+  }
+
+  .dot {
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fall {
+      animation: snow-fall var(--seconds) linear var(--start) infinite;
+    }
+
+    .flake {
+      animation: snow-sway calc(var(--seconds) / 4) ease-in-out var(--start) infinite alternate;
+    }
+  }
+
+  @keyframes snow-fall {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(100% + var(--size)));
+    }
+  }
+
+  /* Near flakes swing wider, as they would. */
+  @keyframes snow-sway {
+    from {
+      transform: translateX(calc(var(--size) * -0.4)) rotate(-25deg);
+    }
+    to {
+      transform: translateX(calc(var(--size) * 0.4)) rotate(25deg);
+    }
+  }
+
+  .offer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 1.1rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .was {
+    font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+    font-weight: 500;
     color: var(--ink-on-dark-muted);
+    text-decoration-thickness: 0.08em;
+  }
+
+  .terms {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  /* On a phone the line breaks between the two sentences, not inside one. */
+  .terms span {
+    white-space: nowrap;
   }
 
   .facts {

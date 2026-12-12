@@ -12,6 +12,14 @@ export const PRICE = `$${PRICE_USD}`;
 export const REFUND_DAYS = 30;
 
 /**
+ * The page only shows it. The worker takes the money off, through `CHECKOUT_DISCOUNT` in
+ * wrangler.jsonc, which must end the same day. On 1 February remove both, and every line that
+ * reads these.
+ */
+export const CHRISTMAS = { percentOff: 30, until: '31\u00a0January' } as const;
+export const CHRISTMAS_PRICE = `$${((PRICE_USD * (100 - CHRISTMAS.percentOff)) / 100).toFixed(2)}`;
+
+/**
  * Where the Download buttons go. Point it at the newest archive on every release; Sparkle
  * takes people forward from there. Setting it to `null` disables every Download button again.
  */

@@ -1,7 +1,14 @@
 import type { APIRoute } from 'astro';
 
 import { CONTACT_EMAIL } from '../lib/links';
-import { DOWNLOAD_URL, PRICE, REFUND_DAYS, TRIAL_DAYS } from '../lib/pricing';
+import {
+  CHRISTMAS,
+  CHRISTMAS_PRICE,
+  DOWNLOAD_URL,
+  PRICE,
+  REFUND_DAYS,
+  TRIAL_DAYS,
+} from '../lib/pricing';
 
 // Built from pricing.ts so the price here cannot drift from the price on the page.
 const body = `# MacAway
@@ -13,7 +20,7 @@ stops answering.
 ## Facts
 
 - macOS 13 or later. One build for Apple silicon and Intel.
-- ${PRICE} once, tax included. No subscription.
+- ${PRICE} once, tax included. No subscription. ${CHRISTMAS.percentOff}% off until ${CHRISTMAS.until}, so ${CHRISTMAS_PRICE}.
 - ${TRIAL_DAYS}-day trial, no card.
 - Full refund within ${REFUND_DAYS} days.
 - One purchase covers every Mac you own.
