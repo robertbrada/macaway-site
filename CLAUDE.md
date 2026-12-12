@@ -145,6 +145,9 @@ runs only for paths with no file behind them.
   It also sets `allow_promotion_codes`, without which Checkout shows no code field at all.
   Stripe never says whether codes work under Managed Payments. They do: checked on the live
   checkout on 2026-10-06, where a 30% code took $14.00 to $9.80.
+- While `CHECKOUT_DISCOUNT` runs, `/buy` puts its coupon on every checkout and leaves the code
+  field out, because Stripe refuses both on one checkout. Checked in the sandbox on 2026-12-12:
+  30% took $19.00 to $13.30, and with the end date past, $19.00 and the code field came back.
 - `/api/licence?session_id=…` refuses anything unpaid, then returns the key. `/thanks` fetches
   it and shows it.
 - `/api/stripe-webhook` verifies Stripe's signature and emails the same key through Resend.

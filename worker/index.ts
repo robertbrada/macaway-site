@@ -1,10 +1,16 @@
 import { sendLicenceKey } from './email.ts';
 import { licenceKeyForSession } from './licence.ts';
-import { fetchPaidSession, startCheckout, verifiedWebhookEvent } from './stripe.ts';
+import {
+  type CheckoutDiscount,
+  fetchPaidSession,
+  startCheckout,
+  verifiedWebhookEvent,
+} from './stripe.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   CHECKOUT_PRICE_ID: string;
+  CHECKOUT_DISCOUNT?: CheckoutDiscount;
   LICENCE_EMAIL_FROM: string;
   SUPPORT_EMAIL: string;
   STRIPE_SECRET_KEY: string;
@@ -34,7 +40,12 @@ export default {
 };
 
 async function redirectToCheckout(origin: string, env: Env) {
-  const checkout = await startCheckout(env.CHECKOUT_PRICE_ID, env.STRIPE_SECRET_KEY, origin);
+  const checkout = await startCheckout(
+    env.CHECKOUT_PRICE_ID,
+    env.CHECKOUT_DISCOUNT,
+    env.STRIPE_SECRET_KEY,
+    origin,
+  );
   if (checkout) return Response.redirect(checkout, 302);
 
   return new Response(`Checkout is not working right now. Write to ${env.SUPPORT_EMAIL}.`, {

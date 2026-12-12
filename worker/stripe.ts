@@ -11,7 +11,32 @@ export interface StripeEvent {
   data: { object: { id: string } };
 }
 
-export async function startCheckout(priceId: string, secretKey: string, origin: string) {
+/** A coupon put on every checkout until `endsAt`, an ISO time. */
+export interface CheckoutDiscount {
+  coupon: string;
+  endsAt: string;
+}
+
+/**
+ * Stripe takes one discount per checkout and refuses a coupon next to the code field, so while
+ * our discount runs nobody can type a code.
+ */
+export function discountParameters(
+  discount: CheckoutDiscount | undefined,
+  now: Date,
+): Record<string, string> {
+  if (discount && now < new Date(discount.endsAt)) {
+    return { 'discounts[0][coupon]': discount.coupon };
+  }
+  return { allow_promotion_codes: 'true' };
+}
+
+export async function startCheckout(
+  priceId: string,
+  discount: CheckoutDiscount | undefined,
+  secretKey: string,
+  origin: string,
+) {
   const response = await fetch(`${STRIPE_API}/checkout/sessions`, {
     method: 'POST',
     headers: {
@@ -22,7 +47,7 @@ export async function startCheckout(priceId: string, secretKey: string, origin: 
       'line_items[0][price]': priceId,
       'line_items[0][quantity]': '1',
       mode: 'payment',
-      allow_promotion_codes: 'true',
+      ...discountParameters(discount, new Date()),
       'managed_payments[enabled]': 'true',
       success_url: `${origin}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/`,
