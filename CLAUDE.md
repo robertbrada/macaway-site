@@ -34,8 +34,8 @@ most in the FAQ, the privacy rows and `/privacy`.
 
 - Clean, friendly, professional. Restraint over decoration — the app does one small
   thing, and the page should look like it.
-- **Icons must carry meaning.** A device, a Bluetooth mark and a padlock on the three
-  steps tell the story on their own, so they belong. An icon chip beside a list item
+- **Icons must carry meaning.** The drawings over the three steps of *How it works* tell the
+  story on their own, so they belong. An icon chip beside a list item
   whose heading already says it is clutter, so it does not. The one exception, asked for on
   2026-11-24: the four places in *Where it helps* carry a plain green line icon inline with
   their heading, to catch the eye on the way down. No chip, no tinted square.
@@ -87,6 +87,13 @@ most in the FAQ, the privacy rows and `/privacy`.
 - **The snow on the Christmas price is the only other thing that moves,** and only until
   1 February. It falls in the price panel and is gone before the facts. With reduced motion
   the flakes stand still.
+- **The three drawings in *How it works* are one idea each** (`HowItWorks.astro`, parts in
+  `src/components/how/`): the phone picked with a green tick, the Mac and the phone talking
+  over Bluetooth, then the phone gone and MacAway's shield on a dark lock screen. The same
+  MacBook and iPhone at the same scale in all three, in the page's tints, with nothing else on
+  the screens and no words. A busier version with menus and windows read as clutter
+  (2026-12-13). A chart of the signal, drawn with the app's real rule, is parked unused in
+  `SignalChart.astro`.
 - **`mailto:` on phones only.** On a desktop it opens a mail client plenty of people have
   never set up, so there the address is plain text to read and copy; under 720px it
   becomes a tappable link. `src/components/CopyEmail.astro` does both, and the address

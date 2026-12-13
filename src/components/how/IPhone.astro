@@ -1,0 +1,17 @@
+---
+// An iPhone standing on the desk line (y = 172), seen from the front, with a soft shadow under
+// it. `id` names the drawing's gradients (Defs.astro), so its screen has the Mac's wallpaper.
+interface Props {
+  id: string;
+  x: number;
+}
+
+const { id, x } = Astro.props;
+---
+
+<ellipse cx={x + 16} cy="172" rx="24" ry="3.5" style={`fill: url(#${id}-shadow)`}></ellipse>
+<rect x={x} y="106" width="32" height="66" rx="8" style="fill: var(--line-strong)"></rect>
+<rect x={x + 1} y="107" width="30" height="64" rx="7" style="fill: var(--ink)"></rect>
+<rect x={x + 2.8} y="108.8" width="26.4" height="60.4" rx="5.4" style={`fill: url(#${id}-wall)`}></rect>
+<rect x={x + 2.8} y="108.8" width="26.4" height="60.4" rx="5.4" style={`fill: url(#${id}-glow)`}></rect>
+<rect x={x + 11.5} y="111.4" width="9" height="2.8" rx="1.4" style="fill: var(--ink)"></rect>

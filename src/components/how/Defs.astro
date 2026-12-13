@@ -1,0 +1,29 @@
+---
+// The gradients one drawing in "How it works" uses, named after it so the three drawings never
+// share an id: the screens' wallpaper (the hero desktop's cool-to-mint wash with a green glow at
+// the top), the soft shadow under each device, and the glow behind the shield on the lock screen.
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<defs>
+  <linearGradient id={`${id}-wall`} x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" style="stop-color: var(--bg-hero)"></stop>
+    <stop offset="1" style="stop-color: var(--bg-soft)"></stop>
+  </linearGradient>
+  <radialGradient id={`${id}-glow`} cx="0.7" cy="0" r="0.9">
+    <stop offset="0" style="stop-color: var(--green); stop-opacity: 0.2"></stop>
+    <stop offset="1" style="stop-color: var(--green); stop-opacity: 0"></stop>
+  </radialGradient>
+  <radialGradient id={`${id}-shadow`}>
+    <stop offset="0" style="stop-color: var(--ink); stop-opacity: 0.18"></stop>
+    <stop offset="1" style="stop-color: var(--ink); stop-opacity: 0"></stop>
+  </radialGradient>
+  <radialGradient id={`${id}-halo`}>
+    <stop offset="0" style="stop-color: var(--green); stop-opacity: 0.35"></stop>
+    <stop offset="1" style="stop-color: var(--green); stop-opacity: 0"></stop>
+  </radialGradient>
+</defs>

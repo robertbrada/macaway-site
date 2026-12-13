@@ -1,0 +1,409 @@
+---
+// PARKED, not on the page. Drawn on 2026-12-13 for "How it works" and set aside for the simpler
+// picture of a Mac and a phone talking (how/*.astro). Kept because it is right: it may suit the
+// FAQ answer "How does it know I walked away?", or a page of its own about how locking decides.
+// To use it, import it and drop <SignalChart /> in; it carries its own three steps.
+import Icon from './Icon.astro';
+import Shield from './Shield.astro';
+
+// "How it works", drawn as what the Mac sees: your device's signal, a reading a second, while you
+// sit at your desk, get up, and walk out of reach. The readings are made up, shaped like a real
+// walk. Everything after them follows the app's own rule, so the picture cannot say something
+// the app does not do.
+
+// Normal, the mode a new Mac starts on. Mirrors LockSettings.normal in the app's LockMode.swift,
+// as LockPanel.astro does.
+const LIMIT = -80;
+const WAIT = 15;
+// ProximityRules.Config.default.windowSize: the average of the last 8 readings, about 8 s.
+const WINDOW = 8;
+
+// One reading a second. You get up at the 21st.
+const readings = [
+  -50, -51, -48, -49, -54, -51, -53, -50, -48, -51,
+  -53, -48, -49, -53, -54, -51, -49, -50, -55, -51,
+  -48, -55, -51, -57, -56, -59, -60, -56, -61, -67,
+  -68, -65, -70, -70, -76, -77, -83, -85, -83, -84,
+  -88, -86, -91, -91, -87, -86, -89, -92, -91, -91,
+  -93, -88, -88, -88, -86, -94, -86, -91, -86, -93,
+  -94, -95, -92, -91,
+];
+const GETS_UP = 20;
+// The dot the label "Each dot is one reading" points at: well under the line, with room to its left.
+const POINTED = 32;
+
+const average = readings.map((_, i) => {
+  const window = readings.slice(Math.max(0, i - WINDOW + 1), i + 1);
+  return window.reduce((sum, r) => sum + r, 0) / window.length;
+});
+// The first average at or below the limit starts the wait; the end of the wait is the lock.
+const crossed = average.findIndex((a) => a <= LIMIT);
+const locked = crossed + WAIT;
+const last = readings.length - 1;
+
+// The drawing is 1000 x 300 and stretches to whatever box it is given. Its strokes do not
+// stretch with it (vector-effect), and every label is HTML laid over it in percent, so the
+// words stay their own size at any width.
+const W = 1000;
+const H = 300;
+const STRONG = -36;
+const WEAK = -100;
+const x = (t: number) => (t / last) * W;
+const y = (dbm: number) => ((STRONG - dbm) / (STRONG - WEAK)) * H;
+const pctX = (t: number) => `${((t / last) * 100).toFixed(2)}%`;
+const pctY = (dbm: number) => `${(((STRONG - dbm) / (STRONG - WEAK)) * 100).toFixed(2)}%`;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+// A smooth line through the averages (Catmull-Rom as cubic Béziers), cut where the wait starts
+// and where it ends, so each stretch can take the colour the menu bar icon has then.
+const points = average.map((a, t) => [x(t), y(a)] as const);
+const segment = (i: number) => {
+  const [p0, p1, p2, p3] = [points[Math.max(0, i - 1)], points[i], points[i + 1], points[Math.min(last, i + 2)]];
+  const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+  const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+  return `C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(p2[0])} ${r1(p2[1])}`;
+};
+const curve = (from: number, to: number) => {
+  let d = `M${r1(points[from][0])} ${r1(points[from][1])}`;
+  for (let i = from; i < to; i++) d += segment(i);
+  return d;
+};
+
+// Each reading a round dot: a zero-length line with round caps, which stays round however the
+// drawing is stretched.
+const dots = readings.map((r, t) => `M${r1(x(t))} ${r1(y(r))}h0`).join('');
+
+// The three columns under the drawing are its three stretches of time, so each step sits
+// under the part of the picture it describes.
+const columns = `${GETS_UP}fr ${crossed - GETS_UP}fr ${last - crossed}fr`;
+
+// The minus the rest of the page writes, not a hyphen.
+const dbm = (n: number) => `${n}`.replace('-', '\u2212');
+
+const alt = `A line showing your device's Bluetooth signal over one minute. It stays strong while you sit at your Mac, then falls as you walk away. When it drops below your limit of ${dbm(LIMIT)} dBm, your Mac waits ${WAIT} seconds and then locks.`;
+
+const steps = [
+  {
+    title: 'Pick your device',
+    line: 'Any device on the same Apple ID as your Mac: a phone, a watch, AirPods, even an AirTag on your keys.',
+  },
+  {
+    title: 'Your Mac measures the distance',
+    line: 'It reads your device’s Bluetooth signal about once a second. The further you walk, the weaker it gets.',
+  },
+  {
+    title: 'Walk away and it locks',
+    line: 'When the signal drops below your limit, your Mac waits a few seconds, then locks. Come back in time and it stops.',
+  },
+];
+---
+
+<div class="walk" style={`--columns: ${columns}`}>
+  <div class="plot" role="img" aria-label={alt}>
+    {[1, 2, 3].map((n) => <span class="zone"><span class="zone-num">{n}</span></span>)}
+
+    <span class="wait" style={`--from: ${pctX(crossed)}; --to: ${pctX(locked)}`}>
+      <span class="wait-label">
+        <Shield shape="away" size={15} />
+        <span class="wait-words">Locking soon ·</span>
+        {WAIT}&nbsp;s
+      </span>
+    </span>
+
+    <span class="limit" style={`--y: ${pctY(LIMIT)}`}>
+      <span class="limit-label">Your limit <span class="dbm">{dbm(LIMIT)}&nbsp;dBm</span></span>
+    </span>
+
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      <path class="dots" d={dots} />
+      <path class="line line-covered" d={curve(0, crossed)} />
+      <path class="line line-soon" d={curve(crossed, locked)} />
+    </svg>
+
+    <span class="tag tag-signal" style={`--x: ${pctX(1)}; --y: ${pctY(average[3])}`}>
+      Your phone’s signal
+    </span>
+    <span class="tag tag-reading" style={`--x: ${pctX(POINTED)}; --y: ${pctY(readings[POINTED])}`}>
+      Each dot is one reading
+    </span>
+
+    <span class="locked" style={`--x: ${pctX(locked)}; --y: ${pctY(average[locked])}`}>
+      <span class="pin"><Icon name="lock" size={15} /></span>
+      <span class="locked-word">Locked</span>
+    </span>
+  </div>
+
+  <ol class="steps">
+    {
+      steps.map((step, i) => (
+        <li>
+          <h3>
+            <span class="step-num">{i + 1}.</span> {step.title}
+          </h3>
+          <p>{step.line}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  /* The drawing and the three steps under it share one set of columns: the time at your desk,
+     the walk away, and the wait and the lock. A hairline runs down between them, through
+     both, so each step reads as the caption of the stretch above it. */
+  .walk {
+    --plot-height: 15rem;
+  }
+
+  .plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--columns);
+    height: var(--plot-height);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .zone {
+    position: relative;
+  }
+
+  .zone + .zone {
+    border-left: 1px solid var(--line);
+  }
+
+  /* Under the axis, so each stretch can be matched to its step once the steps stack. */
+  .zone-num {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+
+  .plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .plot path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dots {
+    stroke: var(--ink-faint);
+    stroke-width: 4.5;
+    opacity: 0.4;
+  }
+
+  .line {
+    stroke-width: 2.5;
+  }
+
+  /* The colours the menu bar icon has at each point: green while you are covered, amber while
+     it is locking soon. It ends at the lock: after that nothing is waiting to happen. */
+  .line-covered {
+    stroke: var(--green-deep);
+  }
+
+  .line-soon {
+    stroke: var(--amber-graphic);
+  }
+
+  /* The wait, as a stretch of time: a faint amber column from the moment the signal drops
+     below the limit to the moment the Mac locks. */
+  .wait {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--from);
+    width: calc(var(--to) - var(--from));
+    background: color-mix(in srgb, var(--amber-graphic) 7%, transparent);
+    border-right: 1px dashed color-mix(in srgb, var(--amber-graphic) 45%, transparent);
+  }
+
+  .wait-label {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .wait-label :global(svg) {
+    color: var(--amber-graphic);
+  }
+
+  /* Dashes drawn with a gradient rather than a dashed border, so their length is ours. */
+  .limit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--y);
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: repeating-linear-gradient(90deg, var(--ink-faint) 0 5px, transparent 5px 10px);
+  }
+
+  .limit-label {
+    position: absolute;
+    left: 0;
+    bottom: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .dbm {
+    margin-left: 0.2rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .tag {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* Named in its own colour, just above where it starts. */
+  .tag-signal {
+    transform: translateY(calc(-100% - 0.6rem));
+    font-weight: 600;
+    color: var(--green-deep);
+  }
+
+  /* Below and to the left of the dot it names, on a hairline that points up to it, so it stays
+     clear of the line above. */
+  .tag-reading {
+    transform: translate(-100%, 0.9rem);
+    padding-right: 0.5rem;
+    border-right: 1px solid var(--line-strong);
+    color: var(--ink-muted);
+  }
+
+  .tag-reading::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: 100%;
+    height: 0.55rem;
+    border-right: 1px solid var(--line-strong);
+  }
+
+  .locked {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    transform: translate(-0.95rem, -50%);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .locked-word {
+    padding: 0.1rem 0.3rem;
+    margin-left: -0.3rem;
+    border-radius: 4px;
+    background: var(--bg);
+  }
+
+  .pin {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+
+  /* Steps ------------------------------------------------------------------ */
+
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 1.75rem 0 0;
+    list-style: none;
+  }
+
+  /* The count belongs in the sentence you read, not in a badge of its own. */
+  .step-num {
+    color: var(--green-deep);
+  }
+
+  .steps p {
+    margin-top: 0.5rem;
+    max-width: 34ch;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 720px) {
+    .walk {
+      --plot-height: 18rem;
+    }
+
+    .steps {
+      grid-template-columns: var(--columns);
+      gap: 0;
+      padding-top: 0;
+    }
+
+    .steps li {
+      padding: 1.75rem 1.5rem 0.25rem;
+    }
+
+    .steps li:first-child {
+      padding-left: 0;
+    }
+
+    .steps li + li {
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* On a phone the three stretches are a third of a small screen each: the drawing keeps its
+     line, its limit and its lock, and the words that need room step out. */
+  @media (max-width: 899px) {
+    .tag-reading {
+      display: none;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .zone-num {
+      display: none;
+    }
+  }
+
+  @media (max-width: 719px) {
+    .steps {
+      padding-top: 2.75rem;
+    }
+
+    .wait-words,
+    .dbm,
+    .locked-word {
+      display: none;
+    }
+  }
+</style>

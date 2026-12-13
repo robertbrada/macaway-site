@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import LockPanel from '../components/LockPanel.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import GearMenu from '../components/GearMenu.astro';
 import Shield from '../components/Shield.astro';
 import DownloadButton from '../components/DownloadButton.astro';
@@ -126,24 +127,6 @@ const snowflakes = [
   { x: 76, size: 2, seconds: 20, start: 17, opacity: 0.25, rest: 6 },
 ];
 
-const steps = [
-  {
-    icon: 'iphone',
-    title: 'Pick your device',
-    line: 'Any device on the same Apple ID as your Mac: a phone, a watch, AirPods, even an AirTag on your keys.',
-  },
-  {
-    icon: 'bluetooth',
-    title: 'Your Mac measures the distance',
-    line: 'It checks how far away your device is over Bluetooth.',
-  },
-  {
-    icon: 'lock',
-    title: 'Walk away and it locks',
-    line: 'When the signal gets weak, your Mac locks itself. Come back in time and it stops.',
-  },
-] as const;
-
 // None of these promises that you are close to your Mac: with two devices, the close one can
 // be a phone left on the desk.
 const unlockFacts = [
@@ -239,21 +222,9 @@ const structuredData = {
         </p>
       </div>
 
-      <ol class="steps rise">
-        {
-          steps.map((step, i) => (
-            <li>
-              <span class="step-icon">
-                <Icon name={step.icon} size={20} />
-              </span>
-              <h3>
-                <span class="step-num">{i + 1}.</span> {step.title}
-              </h3>
-              <p>{step.line}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="rise">
+        <HowItWorks />
+      </div>
     </div>
   </section>
 
@@ -576,42 +547,6 @@ const structuredData = {
       grid-template-columns: 9.5rem minmax(0, 1fr);
       align-items: baseline;
     }
-  }
-
-  /* Steps ------------------------------------------------------------------ */
-
-  .steps {
-    display: grid;
-    gap: 2.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .steps li {
-    position: relative;
-  }
-
-  .step-icon {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    margin-bottom: 1.25rem;
-    border-radius: 50%;
-    background: var(--green-deep);
-    color: #fff;
-  }
-
-  /* The count belongs in the sentence you read, not in a badge of its own. */
-  .step-num {
-    color: var(--green-deep);
-  }
-
-  .steps p {
-    margin-top: 0.5rem;
-    max-width: 32ch;
-    color: var(--ink-muted);
   }
 
   /* Unlock when you come back ------------------------------------------------ */
@@ -1232,22 +1167,6 @@ const structuredData = {
   }
 
   @media (min-width: 720px) {
-    .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    /* A rule between the numbers reads as one sequence, not three tiles. */
-    .steps li:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      top: 21px;
-      left: 54px;
-      right: -2rem;
-      height: 1px;
-      background: var(--line);
-    }
-
     .shields {
       grid-template-columns: repeat(6, 1fr);
     }

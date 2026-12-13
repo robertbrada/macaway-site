@@ -1,0 +1,30 @@
+---
+// A MacBook seen from the front, open on the desk, for the drawings in "How it works". It
+// stands on the line y = 172, with a soft shadow under it, and `scale` shrinks it towards that
+// line. `id` names the drawing's gradients (Defs.astro). Whatever goes in the slot is drawn on
+// the screen, over the wallpaper, in the screen's own 168 x 102 space, and cut off at its edge.
+interface Props {
+  id: string;
+  x?: number;
+  scale?: number;
+}
+
+const { id, x = 0, scale = 1 } = Astro.props;
+---
+
+<g transform={`translate(${x} 172) scale(${scale}) translate(0 -172)`}>
+  <ellipse cx="100" cy="172" rx="108" ry="6" style={`fill: url(#${id}-shadow)`}></ellipse>
+  <rect x="10" y="52" width="180" height="114" rx="9.5" style="fill: var(--line-strong)"></rect>
+  <rect x="11.2" y="53.2" width="177.6" height="111.6" rx="8.4" style="fill: var(--ink)"></rect>
+  <svg x="16" y="58" width="168" height="102" viewBox="0 0 168 102">
+    <rect width="168" height="102" rx="3" style={`fill: url(#${id}-wall)`}></rect>
+    <rect width="168" height="102" rx="3" style={`fill: url(#${id}-glow)`}></rect>
+    <slot />
+  </svg>
+  <rect x="92.5" y="58" width="15" height="4.2" rx="2.1" style="fill: var(--ink)"></rect>
+  <path
+    d="M1 165.5H199V168.4C199 170.4 197.4 172 195.4 172H4.6C2.6 172 1 170.4 1 168.4Z"
+    style="fill: var(--line-strong)"></path>
+  <rect x="1" y="165.5" width="198" height="1.2" style="fill: var(--bg-grey)"></rect>
+  <path d="M85 165.5H115V166.5C115 167.6 114.1 168.5 113 168.5H87C85.9 168.5 85 167.6 85 166.5Z" style="fill: var(--ink-faint); opacity: 0.35"></path>
+</g>

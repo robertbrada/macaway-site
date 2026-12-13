@@ -1,0 +1,130 @@
+---
+// The three steps of "How it works", each under a small drawing of the moment it describes: the
+// same Mac and the same phone on the same desk, so the three read as one story. One idea per
+// drawing and nothing else on the screen, so it reads at a glance: the phone you picked, the two
+// talking over Bluetooth, the phone gone and the Mac locked by MacAway, whose shield is on the lock
+// screen. No words in them: the steps say it.
+import MacBook from './how/MacBook.astro';
+import IPhone from './how/IPhone.astro';
+import Defs from './how/Defs.astro';
+import ShieldMark from './ShieldMark.astro';
+
+const steps = [
+  {
+    title: 'Pick your device',
+    line: 'Any device on the same Apple ID as your Mac: a phone, a watch, AirPods, even an AirTag on your keys.',
+  },
+  {
+    title: 'Your Mac measures the distance',
+    line: 'It checks how far away your device is over Bluetooth.',
+  },
+  {
+    title: 'Walk away and it locks',
+    line: 'When the signal gets weak, your Mac locks itself. Come back and it can unlock for you.',
+  },
+] as const;
+
+// The three drawings share a frame and a scale, so the Mac and the phone stay the same size from
+// one to the next. The Mac is a little smaller than life beside the phone, to leave the phone room
+// to walk, and the walk is short, so each drawing stays compact and clear of the next one.
+const VIEW = '0 58 320 118';
+const MAC = 0.88;
+---
+
+<ol class="steps">
+  <li>
+    {/* 1. The phone beside the Mac, with a green tick: this is the one it follows. */}
+    <svg class="scene" viewBox={VIEW} aria-hidden="true">
+      <Defs id="how-1" />
+      <MacBook id="how-1" scale={MAC} />
+      <IPhone id="how-1" x={192} />
+      <circle cx="224" cy="107" r="10" style="fill: var(--green-deep); stroke: var(--bg); stroke-width: 2.5"></circle>
+      <path d="M219.6 107.4l3 3 5.6-5.8" style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path>
+    </svg>
+    <h3><span class="step-num">1.</span> {steps[0].title}</h3>
+    <p>{steps[0].line}</p>
+  </li>
+
+  <li>
+    {/* 2. The phone a little way off, and Bluetooth between the two: a badge sending waves both
+        ways, because the two are talking. */}
+    <svg class="scene" viewBox={VIEW} aria-hidden="true">
+      <Defs id="how-2" />
+      <MacBook id="how-2" scale={MAC} />
+      <IPhone id="how-2" x={282} />
+      <g style="fill: none; stroke: var(--green-deep); stroke-width: 1.8; stroke-linecap: round">
+        <path d="M240.3 119.7A16 16 0 0 1 240.3 140.3M215.7 119.7A16 16 0 0 0 215.7 140.3"></path>
+        <path d="M246.4 114.6A24 24 0 0 1 246.4 145.4M209.6 114.6A24 24 0 0 0 209.6 145.4" style="opacity: 0.55"></path>
+        <path d="M252.5 109.4A32 32 0 0 1 252.5 150.6M203.5 109.4A32 32 0 0 0 203.5 150.6" style="opacity: 0.25"></path>
+      </g>
+      <circle cx="228" cy="130" r="11" style="fill: var(--green-deep)"></circle>
+      <path
+        d="M7 7.25 17 16.75 12 21.5V2.5l5 4.75L7 16.75"
+        transform="translate(220.56 122.56) scale(0.62)"
+        style="fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"></path>
+    </svg>
+    <h3><span class="step-num">2.</span> {steps[1].title}</h3>
+    <p>{steps[1].line}</p>
+  </li>
+
+  <li>
+    {/* 3. The phone has walked off, a dotted trail behind it, and the Mac's screen has gone dark
+        with MacAway's shield on it: MacAway locked it. */}
+    <svg class="scene" viewBox={VIEW} aria-hidden="true">
+      <Defs id="how-3" />
+      <MacBook id="how-3" scale={MAC}>
+        <rect width="168" height="102" style="fill: var(--ink); opacity: 0.88"></rect>
+        <circle cx="84" cy="51" r="34" style="fill: url(#how-3-halo)"></circle>
+        <g transform="translate(70 35.3)"><ShieldMark size={28} /></g>
+      </MacBook>
+      <path d="M192 139H268" style="fill: none; stroke: var(--ink-faint); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 0 6"></path>
+      <path d="M268 134.5 272.5 139 268 143.5" style="fill: none; stroke: var(--ink-faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path>
+      <IPhone id="how-3" x={286} />
+    </svg>
+    <h3><span class="step-num">3.</span> {steps[2].title}</h3>
+    <p>{steps[2].line}</p>
+  </li>
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scene {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin-bottom: 1.25rem;
+    overflow: visible;
+  }
+
+  /* The count belongs in the sentence you read, not in a badge of its own. */
+  .step-num {
+    color: var(--green-deep);
+  }
+
+  .steps p {
+    margin-top: 0.5rem;
+    max-width: 32ch;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 720px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4.5vw, 3.5rem);
+    }
+
+    /* A little narrower than its column, so there is clear space between one step's drawing
+       and the next. */
+    .scene {
+      max-width: 300px;
+    }
+  }
+</style>
