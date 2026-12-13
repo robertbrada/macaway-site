@@ -88,7 +88,7 @@ most in the FAQ, the privacy rows and `/privacy`.
   1 February. It falls in the price panel and is gone before the facts. With reduced motion
   the flakes stand still.
 - **The three drawings in *How it works* are one idea each** (`HowItWorks.astro`, parts in
-  `src/components/how/`): the phone picked with a green tick, the Mac and the phone talking
+  `src/components/how/`): a phone and a watch, the phone picked with a green tick, the Mac and the phone talking
   over Bluetooth, then the phone gone and MacAway's shield on a dark lock screen. The same
   MacBook and iPhone at the same scale in all three, in the page's tints, with nothing else on
   the screens and no words. A busier version with menus and windows read as clutter

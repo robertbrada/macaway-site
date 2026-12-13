@@ -6,6 +6,7 @@
 // screen. No words in them: the steps say it.
 import MacBook from './how/MacBook.astro';
 import IPhone from './how/IPhone.astro';
+import Watch from './how/Watch.astro';
 import Defs from './how/Defs.astro';
 import ShieldMark from './ShieldMark.astro';
 
@@ -33,10 +34,12 @@ const MAC = 0.88;
 
 <ol class="steps">
   <li>
-    {/* 1. The phone beside the Mac, with a green tick: this is the one it follows. */}
+    {/* 1. A phone and a watch beside the Mac. The phone has the green tick: it is the one you
+        picked. */}
     <svg class="scene" viewBox={VIEW} aria-hidden="true">
       <Defs id="how-1" />
       <MacBook id="how-1" scale={MAC} />
+      <Watch id="how-1" x={242} />
       <IPhone id="how-1" x={192} />
       <circle cx="224" cy="107" r="10" style="fill: var(--green-deep); stroke: var(--bg); stroke-width: 2.5"></circle>
       <path d="M219.6 107.4l3 3 5.6-5.8" style="fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path>
