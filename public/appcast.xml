@@ -3,6 +3,26 @@
     <channel>
         <title>MacAway</title>
         <item>
+            <title>1.4.1</title>
+            <pubDate>Tue, 15 Dec 2026 11:03:29 +0100</pubDate>
+            <link>https://macaway.app</link>
+            <sparkle:version>402</sparkle:version>
+            <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+  <li><b>Screen Sharing no longer locks your Mac.</b> Your Mac stays unlocked while you use it from another computer, with Screen Sharing or a VNC app. It locks after you disconnect, if you are still away.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway-1.4.1.zip" length="2960295" type="application/octet-stream" sparkle:edSignature="LYNflJZ64jSJk3JCiJmJ5SsKHB12Y9PXk9R+d61VejmBBzLCsc7s4Inuv0WTqRL3GQlLS9Uct+YM3eFnbThKCg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway402-399.delta" sparkle:deltaFrom="399" length="241038" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="9on/bjDryUYi5Q1wE5V836mYT2eOvbFDf30Lb+yUgf7U8tUIucFCbVemf34MmbJzfT9eOSIeY54zdA2VyjgbCA=="/>
+                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway402-389.delta" sparkle:deltaFrom="389" length="527254" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="oZCN8AsYkCPUGR2qzq2oqBBxYrjqbM2DmLJOPeYwWqGVvbMlbUuRhU01mIE9lmf2lmM4Ehjb3U8dykwh7POjDg=="/>
+                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway402-386.delta" sparkle:deltaFrom="386" length="526962" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="WuM57sekgt5cxIrJLHtz/A9yjDzJmLr8FjTvmicmIgjlpEuW+S5+NGtO3ZQ60fOdQFQ5mZhu724EzQWm1NDDCw=="/>
+                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway402-380.delta" sparkle:deltaFrom="380" length="628494" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="RaJR3VXAz5VqWaK018Pfn9lv3wHe9mVBX6YAsVAdfrb/D3JQ4VwNnbZKZZBQb2iNHlX5oCQG1UFQEu9HDdumBg=="/>
+                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway402-377.delta" sparkle:deltaFrom="377" length="632606" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="yv5eSp58ghjzbBDB1OfhKnsH97ZRrGTcbjPznfnlnVfeaG9J8f275+Ht67CBOjkRVY+BqPwC1HWbamQfRhzXBw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.4.0</title>
             <pubDate>Sat, 12 Dec 2026 13:05:34 +0100</pubDate>
             <link>https://macaway.app</link>
@@ -43,27 +63,6 @@
                 <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway389-377.delta" sparkle:deltaFrom="377" length="396522" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="lLxQCEdnpuo4lSA9fkYC0/lmsVX9VesLTKaMC8uEjeAuj6niB7zDEUf0PUnXJHBvG1UTHmQeRpu2nk2o3QMGCQ=="/>
                 <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway389-369.delta" sparkle:deltaFrom="369" length="435622" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="HT++SY+aea2Pna1ir0ZWXM/r3KaJtCGVqgSzTp/UFYHOXtyno50F503Yl4BVFxCNbYnbu+mPJQryHJx9DikNAQ=="/>
                 <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway389-346.delta" sparkle:deltaFrom="346" length="513110" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="9IipQuv09sXcKcyG9HeFaUiOt6OmuCJwPzmOzePnW4U8H8t/54s2nU/izE+HAcDQ+4SSkitOmse+/wvCJ0JoBQ=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.3.3</title>
-            <pubDate>Thu, 03 Dec 2026 20:43:09 +0100</pubDate>
-            <link>https://macaway.app</link>
-            <sparkle:version>386</sparkle:version>
-            <sparkle:shortVersionString>1.3.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul>
-  <li><b>Keyboard shortcuts.</b> Open MacAway, turn locking on or off, and turn Caffeine mode on or off from any app. Choose your own keys in the gear menu under Keyboard shortcuts. None is set until you pick one.</li>
-  <li><b>Know when a device cannot be heard.</b> If a device on hold sends no signal at all, the menu now says so and asks you to check that its Bluetooth is on and Airplane Mode is off.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway-1.3.3.zip" length="2797026" type="application/octet-stream" sparkle:edSignature="p6F+7nEoPqxRHVxxrGholTUjCHic0EArRkSrfWrtXfkyT3bd/46FmYcrzO5PvS1ef0oM+2oRFaMbqtaSHWLsAw=="/>
-            <sparkle:deltas>
-                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway386-380.delta" sparkle:deltaFrom="380" length="386522" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Nk+nNry4UqwkQ2m9QgObW6M9TRyDkxyP9SNvvZ1GQOk1DUcc2hQMW9pRlhpUxHphDKQ4IWblnB8GzWusXpX0Aw=="/>
-                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway386-377.delta" sparkle:deltaFrom="377" length="394898" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="weeiay2BQle6HFL8ZPVirSR87VobKsfFy8tvcinwYbaIJ6J3DfyBgxh/XmXEtrbs32eCe0DhusCL5TZeW/UBDQ=="/>
-                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway386-369.delta" sparkle:deltaFrom="369" length="436318" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0QKJsZJbAFfDv8ConK28a/3UR93tixWqq4DbWNJZZuxo3FQouS9WAh0hweBeKTt1HFBODfvTeuGgfwQQ3p9DDg=="/>
-                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway386-346.delta" sparkle:deltaFrom="346" length="508606" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jSAWXzmWxe51EuC+Ea4HBL3hDHvrMIVjheUD4LjHxwoU/uQm58Ap6I9c6Xhme2NzA5m9N0A7Nl4hLzIjKSC1AQ=="/>
-                <enclosure url="https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway386-339.delta" sparkle:deltaFrom="339" length="548946" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jTkNtNCVi4vYRWGBRbxfEEdZkI16qU3Hhl9PrwvicArEOUSgOGx1IWPVS/t92N8628QJo53qdD1qI4FkHmDdDw=="/>
             </sparkle:deltas>
         </item>
     </channel>

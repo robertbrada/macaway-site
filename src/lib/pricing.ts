@@ -24,7 +24,7 @@ export const CHRISTMAS_PRICE = `$${((PRICE_USD * (100 - CHRISTMAS.percentOff)) /
  * takes people forward from there. Setting it to `null` disables every Download button again.
  */
 export const DOWNLOAD_URL: string | null =
-  'https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway-1.4.0.zip';
+  'https://github.com/robertbrada/macaway-releases/releases/download/archives/MacAway-1.4.1.zip';
 
 /**
  * The version the Download button gives you, read from its zip's name, so the "Version 1.2.0"
