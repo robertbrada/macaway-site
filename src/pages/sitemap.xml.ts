@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
 
-// Hand-written rather than generated, because the list is four pages long and one of them
+// Hand-written rather than generated, because the list is five pages long and one of them
 // must stay out: /thanks shows a buyer's licence key and is noindex.
 // The trailing slashes match what each page gives as its canonical, so the two agree.
-const pages = ['', 'privacy/', 'lost-key/'];
+const pages = ['', 'privacy/', 'terms/', 'lost-key/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = pages

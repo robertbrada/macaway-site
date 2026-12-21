@@ -1,7 +1,7 @@
 # MacAway site — house rules
 
 The site that sells MacAway, a menu bar app that locks your Mac when you walk away from it.
-Astro with no client framework — four pages, `/`, `/privacy`, `/thanks` and `/lost-key` — plus
+Astro with no client framework — five pages, `/`, `/privacy`, `/terms`, `/thanks` and `/lost-key` — plus
 `worker/`, the Cloudflare Worker that takes the money and issues the licence keys.
 
 ## Wording

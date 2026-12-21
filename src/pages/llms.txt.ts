@@ -52,6 +52,7 @@ can type it. Turning unlocking off deletes the password.
 
 - Home: https://macaway.app
 - Privacy: https://macaway.app/privacy
+- Terms: https://macaway.app/terms
 - Lost licence key: https://macaway.app/lost-key${DOWNLOAD_URL ? `\n- Download: ${DOWNLOAD_URL}` : ''}
 - Support: ${CONTACT_EMAIL}
 `;
