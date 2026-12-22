@@ -16,7 +16,7 @@ export const REFUND_DAYS = 30;
  * wrangler.jsonc, which must end the same day. On 1 February remove both, and every line that
  * reads these.
  */
-export const CHRISTMAS = { percentOff: 30, until: '31\u00a0January' } as const;
+export const CHRISTMAS = { percentOff: 20, until: '31\u00a0January' } as const;
 export const CHRISTMAS_PRICE = `$${((PRICE_USD * (100 - CHRISTMAS.percentOff)) / 100).toFixed(2)}`;
 
 /**

@@ -9,8 +9,9 @@
     // Live. Swap together with the secret key, or /buy asks one mode for the other's price.
     "CHECKOUT_PRICE_ID": "price_1UpM9LGgMwqVpLzK0IMGxmt2",
     // The Christmas price. Ends at the end of 31 January in California; the page reads the same
-    // dates from src/lib/pricing.ts, so remove both on 1 February.
-    "CHECKOUT_DISCOUNT": { "coupon": "christmas-2026", "endsAt": "2027-02-01T08:00:00Z" },
+    // dates from src/lib/pricing.ts, so remove both on 1 February. The coupon is $3.00 off, not
+    // 20%: Stripe does not say how it rounds 20% of $14.99, and the page promises $11.99.
+    "CHECKOUT_DISCOUNT": { "coupon": "christmas-2026-v2", "endsAt": "2027-02-01T08:00:00Z" },
     "LICENCE_EMAIL_FROM": "MacAway <keys@macaway.app>",
     "SUPPORT_EMAIL": "support@macaway.app"
   }
