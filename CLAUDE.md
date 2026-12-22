@@ -53,14 +53,13 @@ most in the FAQ, the privacy rows and `/privacy`.
   Modes have no colour of their own, because since 1.1.0 the app gives them none.
   Everything lives in `src/styles/tokens.css`; do not invent colours
   further down.
-- `public/icon.png` is the app's own icon, extracted straight from
-  `mac/Resources/AppIcon.icns` (`iconutil -c iconset`, the 512x512 slice). Re-extract it
-  rather than redrawing it when the app's icon changes. It is the Apple touch icon and the
-  link preview image.
-- The browser tab icon is the header's shield instead: `public/favicon.svg` copies
-  `src/components/ShieldMark.astro` with the ink and green tokens written out, and
-  `public/favicon.ico` is rendered from that SVG with sharp, as 16, 32 and 48px PNGs packed
-  into one ICO. Change all three together. The ICO exists because Google Search reads no SVG
+- Every icon the site declares is the header's shield, a green shield with a dark lock, never
+  the app's own icon. `public/favicon.svg` copies `src/components/ShieldMark.astro` with the
+  ink and green tokens written out. `public/favicon.ico` is rendered from that SVG with sharp,
+  as 16, 32 and 48px PNGs packed into one ICO. `public/apple-touch-icon.png` is the same SVG,
+  352px on a white 512px square, so it survives Google's circle and the iPhone's rounded corners.
+  Change all four together. Google shows the largest icon a page offers: while the touch icon
+  was the app's icon, search results showed a white shield on a green square (2026-12-22). The ICO exists because Google Search reads no SVG
   icon — its supported list is BMP, GIF, ICO, PNG, JPEG, PPM and TIFF — so without it the
   search result shows a blank globe. It is declared first, with `sizes="32x32"` so Chrome
   still takes the SVG and fetches only one file.

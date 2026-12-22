@@ -48,7 +48,9 @@ const fontFace = `@font-face {
          The size on the ICO stops Chrome fetching both. -->
     <link rel="icon" href={link('favicon.ico')} sizes="32x32" />
     <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={link('icon.png')} />
+    <!-- Google shows the largest icon a page offers, so this one must be the shield too. With the
+         app's own icon here, search results showed a white shield on a green square. -->
+    <link rel="apple-touch-icon" href={link('apple-touch-icon.png')} />
     <link
       rel="preload"
       href={link('fonts/satoshi-variable.woff2')}
