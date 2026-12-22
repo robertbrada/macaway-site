@@ -1,13 +1,13 @@
 /**
  * What the page promises about the trial and the price, in one place, so the page and the
- * app can be checked against each other. The price is now set: $19, paid once.
+ * app can be checked against each other. The price is now set: $14.99, paid once.
  *
  * The trial and the licence check are built, and a notarised release exists. What is missing
  * is a published download and a checkout, so both switches below are off, and turning either
  * on is a change of one line.
  */
 export const TRIAL_DAYS = 14;
-export const PRICE_USD = 19;
+export const PRICE_USD = 14.99;
 export const PRICE = `$${PRICE_USD}`;
 export const REFUND_DAYS = 30;
 

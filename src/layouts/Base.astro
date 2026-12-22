@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 // 1200x630, the size X, Slack and LinkedIn render as a banner. The app icon is square and
 // unfurls as a thumbnail, so it is not used here.
 // Raise the number with every new picture: X, Slack and Reddit keep an image by its address.
-const previewImage = new URL(link('og.png?v=2'), Astro.site);
+const previewImage = new URL(link('og.png?v=3'), Astro.site);
 
 // Inlined rather than left in base.css so the URL picks up Astro's `base`, which the
 // github.io project page needs and a plain stylesheet cannot express.
