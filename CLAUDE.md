@@ -36,16 +36,22 @@ most in the FAQ, the privacy rows and `/privacy`.
   thing, and the page should look like it.
 - **Icons must carry meaning.** The drawings over the three steps of *How it works* tell the
   story on their own, so they belong. An icon chip beside a list item
-  whose heading already says it is clutter, so it does not. The one exception, asked for on
-  2026-11-24: the four places in *Where it helps* carry a plain green line icon inline with
-  their heading, to catch the eye on the way down. No chip, no tinted square.
+  whose heading already says it is clutter, so it does not. The four places in *Where it helps*
+  carried small green line icons from 2026-11-24, to catch the eye when they stood alone under
+  the hero. Under the three drawings they made the section look busy, so they went
+  (2026-12-22).
 - **What it does comes straight after the hero** and lists every feature in three ruled groups
   of four, with plain labels (*Locking*, *Unlocking and pausing*, *Other features*). Labels that
   sold, like "Stays out of your way", read as marketing (2026-12-22). Each line was checked
   against the app; a new feature gets a line only after the same check.
-- **Where it helps is the last row of How it works:** four everyday cases of step 3, small, under
-  one light rule. As a strip under the hero it pushed the feature list down; in large type above
-  the price it was far too loud (2026-12-22).
+- **How it works ends in one quiet row** under a light rule: *Menu bar icon*, the six shields
+  in a line with no box, a size below the steps, so the drawings stay what you look at.
+- **Where it helps has a green band of its own, straight after How it works:** step 3 played
+  out in four places. The label and one line on the left, four ruled rows on the right, each
+  the place, what you do, then step 3's dotted trail and what your Mac does. Words only. Tried
+  before, all on 2026-12-22: a strip under the hero pushed the feature list down, large type
+  above the price was far too loud, a row under the steps, with an icon by each place, made
+  How it works look overloaded, and on Unlock's white band it read as part of unlocking.
 - **No uniform card grids.** Four identical rounded boxes each with a tinted icon square
   reads as filler. Hairline-divided rows in a two-column block read as considered.
 - **Controls copied from the app should look like the app's.** The mode switch is

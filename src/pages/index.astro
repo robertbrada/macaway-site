@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
 import LockPanel from '../components/LockPanel.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import GearMenu from '../components/GearMenu.astro';
@@ -23,11 +22,12 @@ import {
   TRIAL_DAYS,
 } from '../lib/pricing';
 
+// Four everyday cases of the headline: what you do, then what your Mac does.
 const places = [
-  { icon: 'screen', title: 'Conferences', line: 'Leave it at your seat. If someone takes it, it locks.' },
-  { icon: 'cup', title: 'Cafés', line: 'Go to the counter to order. Your laptop locks at the table.' },
-  { icon: 'people', title: 'Coworking spaces', line: 'Step out to take a call. Your screen locks at your desk.' },
-  { icon: 'building', title: 'Offices', line: 'Go to a meeting. Nobody can read your email.' },
+  { title: 'Conferences', you: 'Leave it at your seat.', mac: 'If someone takes it, it locks.' },
+  { title: 'Cafés', you: 'Go to the counter to order.', mac: 'Your laptop locks at the table.' },
+  { title: 'Coworking spaces', you: 'Step out to take a call.', mac: 'Your screen locks at your desk.' },
+  { title: 'Offices', you: 'Go to a meeting.', mac: 'Nobody can read your email.' },
 ] as const;
 
 // Everything the app does, near the top, so nobody has to guess. Each line was checked against
@@ -310,49 +310,56 @@ const structuredData = {
         <HowItWorks />
       </div>
 
-      <div class="where rise">
-        <h3 class="eyebrow">Where it helps</h3>
+      <div class="aside rise">
+        <h3 class="eyebrow">Menu bar icon</h3>
 
-        <dl class="places">
+        <ul class="shields">
           {
-            places.map((place) => (
-              <div>
-                <dt>
-                  <Icon name={place.icon} />
-                  {place.title}
-                </dt>
-                <dd>{place.line}</dd>
-              </div>
+            shields.map((shield) => (
+              <li
+                class={`shield-${shield.shape}`}
+                tabindex={'tip' in shield ? 0 : undefined}
+                aria-describedby={'tip' in shield ? `tip-${shield.shape}` : undefined}
+              >
+                <Shield shape={shield.shape} size={20} />
+                <span class={'tip' in shield ? 'has-tip' : undefined}>{shield.label}</span>
+                {'tip' in shield && (
+                  <span class="tip" role="tooltip" id={`tip-${shield.shape}`}>
+                    {shield.tip}
+                  </span>
+                )}
+              </li>
             ))
           }
-        </dl>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section icons">
-    <div class="wrap">
-      <h2 class="eyebrow rise">Menu bar icon</h2>
+  <section class="section section-soft where" id="where">
+    <div class="wrap where-grid rise">
+      <div class="where-head">
+        <h2 class="eyebrow">Where it helps</h2>
+        <p class="lede">Anywhere you leave your Mac for a minute.</p>
+      </div>
 
-      <ul class="shields rise">
+      <dl class="places">
         {
-          shields.map((shield) => (
-            <li
-              class={`shield-${shield.shape}`}
-              tabindex={'tip' in shield ? 0 : undefined}
-              aria-describedby={'tip' in shield ? `tip-${shield.shape}` : undefined}
-            >
-              <Shield shape={shield.shape} size={24} />
-              <span class={'tip' in shield ? 'has-tip' : undefined}>{shield.label}</span>
-              {'tip' in shield && (
-                <span class="tip" role="tooltip" id={`tip-${shield.shape}`}>
-                  {shield.tip}
-                </span>
-              )}
-            </li>
+          places.map((place) => (
+            <div>
+              <dt>{place.title}</dt>
+              <dd>{place.you}</dd>
+              <dd class="then">
+                <svg class="trail" viewBox="0 0 36 12" aria-hidden="true">
+                  <path d="M2 6H28" />
+                  <path d="M28.5 2.5 32 6 28.5 9.5" />
+                </svg>
+                {place.mac}
+              </dd>
+            </div>
           ))
         }
-      </ul>
+      </dl>
     </div>
   </section>
 
@@ -575,26 +582,77 @@ const structuredData = {
     margin-bottom: clamp(2.75rem, 5vw, 4rem);
   }
 
-  /* Where it helps ---------------------------------------------------------- */
+  /* Menu bar icon row ------------------------------------------------------- */
 
-  /* The last row of How it works: four everyday cases of step 3, under one rule. Quiet on
-     purpose. As a band of its own, or in large type, it competed with the sections around it. */
-  .where {
+  /* How it works ends in one quiet row under a light rule: what the menu bar icon shows while
+     the steps happen. Smaller than the steps, so the three drawings stay what you look at. */
+  .aside {
     display: grid;
-    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    gap: 1rem;
     margin-top: clamp(3rem, 6vw, 4.5rem);
     padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
     border-top: 1px solid var(--line);
   }
 
-  .where .eyebrow {
+  .aside .eyebrow {
     margin: 0;
   }
 
+  /* On a wide screen the label sits beside the row, which keeps it one line tall. */
+  @media (min-width: 1000px) {
+    .aside {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      column-gap: clamp(1.25rem, 2.5vw, 1.75rem);
+      align-items: baseline;
+    }
+  }
+
+  /* Where it helps ---------------------------------------------------------- */
+
+  /* Step 3 played out in four places: what you do, then what your Mac does. Read down, the last
+     column keeps the hero's promise four times. Words only, on a band of its own so it reads as
+     its own section: on Unlock's white band it looked like part of unlocking. Tried before,
+     all on 2026-12-22: a strip under the hero pushed the features down, large type above the
+     price was too loud, and a row under the steps, with an icon by each place, made How it
+     works look overloaded. */
+
+  .where-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .where-head .lede {
+    margin-top: 0;
+    max-width: 16rem;
+  }
+
+  /* On a wide screen, the label and its line on the left and the four cases on the right, as
+     the privacy promises are. The left column starts level with the first case's words. */
+  @media (min-width: 1100px) {
+    .where-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .where-head {
+      margin-bottom: 0;
+      padding-top: 1.3rem;
+    }
+  }
+
   .places {
-    display: grid;
-    gap: 1.25rem;
     margin: 0;
+  }
+
+  .places > div {
+    display: grid;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .places > div:last-child {
+    border-bottom: 1px solid var(--line-strong);
   }
 
   .places dt {
@@ -602,43 +660,60 @@ const structuredData = {
     letter-spacing: -0.01em;
   }
 
-  /* A light line drawing of the place, in the green the "Works with" icons use, to catch the
-     eye on the way down. Sized in em and centred on the cap height, as every icon by text is.
-     A heavier line than the icon's own, to sit with a bold heading rather than look faint. */
-  .places dt :global(.icon) {
-    width: 1.25em;
-    height: 1.25em;
-    margin-right: 0.45em;
-    vertical-align: -0.27em;
-    stroke-width: 1.8;
-    color: var(--green-deep);
-  }
-
   .places dd {
-    margin: 0.2rem 0 0;
-    text-wrap: pretty;
-    font-size: 0.9375rem;
+    margin: 0;
     color: var(--ink-muted);
   }
 
-  /* Four places: two by two on a tablet, one row once there is room for four. */
-  @media (min-width: 720px) {
-    .places {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  .places .then {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* The dotted trail from step 3's drawing: you walk away, then your Mac locks. In em, centred
+     on the x-height it points along. */
+  .trail {
+    width: 2.1em;
+    height: 0.7em;
+    margin-right: 0.6em;
+    vertical-align: 0.02em;
+    fill: none;
+    stroke: var(--ink-faint);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trail path:first-child {
+    stroke-dasharray: 0 4.33;
+  }
+
+  /* Side by side once there is room. One grid for all four rows, so the trails line up, and
+     only as wide as the words, so the two halves of each case stay close. Under 840px the
+     three columns do not fit: on a tablet the place sits beside its two lines, and on a phone
+     each case stacks. */
+  @media (min-width: 560px) and (max-width: 839px) {
+    .places > div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 1.75rem;
+      align-items: baseline;
+    }
+
+    .places dd {
+      grid-column: 2;
     }
   }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 840px) {
     .places {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: grid;
+      grid-template-columns: 11rem max-content max-content;
+      column-gap: 1.75rem;
     }
-  }
 
-  /* On a wide screen the label sits beside the four, which keeps the row one line tall. */
-  @media (min-width: 1000px) {
-    .where {
-      grid-template-columns: 9.5rem minmax(0, 1fr);
+    .places > div {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
       align-items: baseline;
     }
   }
@@ -788,40 +863,42 @@ const structuredData = {
 
   /* Menu bar icon ----------------------------------------------------------- */
 
-  /* The six icon states are a legend, not a headline. It comes straight after the steps, as
-     what you see in the menu bar while they happen, so it shares their white band: less
-     padding on top. */
-  .icons {
-    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3.5rem, 7vw, 5.5rem);
-  }
-
-  .icons .eyebrow {
-    margin-bottom: 1.5rem;
-  }
-
-  /* Rules between the cells, not a clipped grid, so a tooltip can rise above the list. */
+  /* The six icon states are a legend, not a headline: each shield beside its words, in a line,
+     with no box around them. On a phone, two columns read down, so Caffeine on sits on the
+     left and its tip has room to open. */
   .shields {
     display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.6rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
   }
 
   .shields li {
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1.1rem 1.35rem;
+    justify-self: start;
     font-size: 0.9375rem;
     font-weight: 500;
   }
 
-  .shields li + li {
-    border-top: 1px solid var(--line);
+  /* Three by two on a tablet, then all six in a row. */
+  @media (min-width: 720px) {
+    .shields {
+      grid-template-rows: none;
+      grid-template-columns: repeat(3, max-content);
+      grid-auto-flow: row;
+      column-gap: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .shields {
+      grid-template-columns: repeat(6, max-content);
+      column-gap: 2rem;
+    }
   }
 
   /* A dotted line under the words, as the usual sign that there is more on hover. */
@@ -836,14 +913,14 @@ const structuredData = {
 
   .shields li[tabindex]:focus-visible {
     outline: 2px solid var(--green-deep);
-    outline-offset: -2px;
-    border-radius: var(--radius);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
   .tip {
     position: absolute;
     bottom: calc(100% + 0.5rem);
-    left: 2.8rem;
+    left: -0.5rem;
     z-index: 2;
     width: max-content;
     max-width: 15rem;
@@ -865,7 +942,7 @@ const structuredData = {
     content: '';
     position: absolute;
     top: 100%;
-    left: 1.6rem;
+    left: 0.7rem;
     border: 6px solid transparent;
     border-top-color: var(--bg-dark);
   }
@@ -876,8 +953,12 @@ const structuredData = {
     visibility: visible;
   }
 
+  /* Sized in em and centred on the cap height, as every icon beside text is. */
   .shields :global(svg) {
-    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.5em;
+    vertical-align: -0.27em;
     color: var(--ink-faint);
   }
 
@@ -1332,35 +1413,6 @@ const structuredData = {
     /* Lines the heading's capitals up with the top of the photo. */
     .maker-copy {
       padding-top: 0.35rem;
-    }
-  }
-
-  @media (min-width: 720px) {
-    .shields {
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .shields li + li {
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .tip {
-      left: 50%;
-      text-align: center;
-      transform: translateX(-50%);
-    }
-
-    .tip::after {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .shields li {
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.6rem 1rem;
-      text-align: center;
     }
   }
 
