@@ -105,7 +105,7 @@ const trialStops = [
   { when: `Day ${TRIAL_DAYS}`, line: 'MacAway stops locking and tells you.' },
   {
     when: 'When you are ready',
-    line: `Buy it once for ${PRICE} and keep it forever.`,
+    line: `Buy it once for ${PRICE}, tax included, and keep it forever.`,
     christmas: `Christmas price: ${CHRISTMAS_PRICE} until\u00a0${CHRISTMAS.until}`,
   },
 ];
@@ -161,6 +161,11 @@ const questions = [
   {
     question: `What happens after the ${TRIAL_DAYS} free days?`,
     answer: `MacAway stops locking and tells you. Buy it once for ${PRICE} to keep it. Until ${CHRISTMAS.until} it costs ${CHRISTMAS_PRICE}. Nothing renews, so there is nothing to cancel.`,
+  },
+  {
+    question: 'Is tax included in the price?',
+    answer:
+      'Yes. No tax is added at checkout. It comes out of the price on this page, not on top of it. Checkout may show the price in your own currency, converted at Stripe’s rate. You can switch to US dollars there.',
   },
   {
     question: 'Can I use it on more than one Mac?',
@@ -477,7 +482,7 @@ const structuredData = {
           <span class="amount">{CHRISTMAS_PRICE}</span>
           <s class="was">{PRICE}</s>
         </p>
-        <p class="terms">One-time payment. <span>This price ends on {CHRISTMAS.until}.</span></p>
+        <p class="terms">Tax included. <span>This price ends on {CHRISTMAS.until}.</span></p>
 
         <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
 

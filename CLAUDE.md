@@ -168,6 +168,11 @@ runs only for paths with no file behind them.
 - While `CHECKOUT_DISCOUNT` runs, `/buy` puts its coupon on every checkout and leaves the code
   field out, because Stripe refuses both on one checkout. Checked in the sandbox on 2026-12-12:
   30% took $19.00 to $13.30, and with the end date past, $19.00 and the code field came back.
+- **The price includes tax** (`tax_behavior: inclusive`, D-047 and D-063 in the app's
+  `docs/decisions.md`), and the page says so under the price and in the questions. Other apps
+  add tax at checkout, so this matters to buyers. Say "no tax is added", never "nothing is
+  added": Stripe offers the buyer's own currency at its rate plus 4% (CZK 285.52 against $11.99,
+  seen on the live checkout on 2026-12-22). A new price must stay inclusive.
 - `/api/licence?session_id=…` refuses anything unpaid, then returns the key. `/thanks` fetches
   it and shows it.
 - `/api/stripe-webhook` verifies Stripe's signature and emails the same key through Resend.
