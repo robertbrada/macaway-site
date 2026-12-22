@@ -30,6 +30,75 @@ const places = [
   { icon: 'building', title: 'Offices', line: 'Go to a meeting. Nobody can read your email.' },
 ] as const;
 
+// Everything the app does, near the top, so nobody has to guess. Each line was checked against
+// the app's source on 2026-12-22; check again before adding one. Three groups of four, so the
+// rows line up across the columns.
+const featureGroups = [
+  {
+    label: 'Locking',
+    features: [
+      {
+        title: 'Follows several devices',
+        line: 'Your iPhone and Apple Watch at the same time. Your Mac locks when any of them leaves.',
+      },
+      {
+        title: 'Locks if your phone dies',
+        line: 'No signal counts as walking away. If your Mac’s own Bluetooth is off, it can’t lock, and the menu says so.',
+      },
+      {
+        title: 'Modes',
+        line: 'Normal locks later, Strict sooner. Change the distance and the wait, or add your own.',
+      },
+      {
+        title: 'Modes by time of day',
+        line: 'One schedule for every day. For example, Strict from 9 to 5 and Normal at other times.',
+      },
+    ],
+  },
+  {
+    label: 'Unlocking and pausing',
+    features: [
+      {
+        title: 'Unlocks when you come back',
+        line: 'It types your password for you. Off until you turn it on. The password stays in your Mac’s keychain.',
+      },
+      {
+        title: 'Pause one device',
+        line: 'For a phone left on its charger. Your other devices still lock your Mac.',
+      },
+      {
+        title: 'Turn locking off for a while',
+        line: 'For 15 minutes to 2 hours, or until you turn it back on.',
+      },
+      {
+        title: 'Screen Sharing',
+        line: 'Your Mac does not lock while you use it from another computer.',
+      },
+    ],
+  },
+  {
+    label: 'Other features',
+    features: [
+      {
+        title: 'Shows why it locked',
+        line: 'After a lock that looks wrong, it shows the reading that caused it and offers to lock less easily.',
+      },
+      {
+        title: 'Caffeine',
+        line: 'Keeps your Mac awake for up to 12 hours, or until you turn it off. It still locks when you leave.',
+      },
+      {
+        title: 'Sleep after locking',
+        line: 'Your Mac goes to sleep a minute after it locks, if you are still away. Off until you turn it on.',
+      },
+      {
+        title: 'Keyboard shortcuts',
+        line: 'Open MacAway, or turn locking or Caffeine on and off, from any app.',
+      },
+    ],
+  },
+];
+
 // What happens, in order. It answers "what happens after the trial?" before anyone asks.
 const trialStops = [
   { when: 'Today', line: `Download MacAway and use it free for ${TRIAL_DAYS} days. No card needed.` },
@@ -193,23 +262,33 @@ const structuredData = {
 
   <Hero />
 
-  <section class="where">
-    <div class="wrap where-grid rise">
-      <h2 class="eyebrow">Where it helps</h2>
+  <section class="section section-soft features" id="features">
+    <div class="wrap">
+      <div class="head rise">
+        <h2>What it does</h2>
+        <p class="lede">Everything MacAway can do, in one list.</p>
+      </div>
 
-      <dl class="places">
+      <div class="feature-grid rise">
         {
-          places.map((place) => (
-            <div>
-              <dt>
-                <Icon name={place.icon} />
-                {place.title}
-              </dt>
-              <dd>{place.line}</dd>
-            </div>
+          featureGroups.map((group) => (
+            <section class="feature-group" aria-label={group.label}>
+              <h3>{group.label}</h3>
+              {group.features.map((feature) => (
+                <div class="feature">
+                  <h4>{feature.title}</h4>
+                  <p>{feature.line}</p>
+                </div>
+              ))}
+            </section>
           ))
         }
-      </dl>
+      </div>
+
+      <p class="feature-note rise">
+        For macOS 13 or later, on Apple silicon and Intel Macs. No account, and it works without
+        the internet.
+      </p>
     </div>
   </section>
 
@@ -224,6 +303,24 @@ const structuredData = {
 
       <div class="rise">
         <HowItWorks />
+      </div>
+
+      <div class="where rise">
+        <h3 class="eyebrow">Where it helps</h3>
+
+        <dl class="places">
+          {
+            places.map((place) => (
+              <div>
+                <dt>
+                  <Icon name={place.icon} />
+                  {place.title}
+                </dt>
+                <dd>{place.line}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
   </section>
@@ -475,22 +572,14 @@ const structuredData = {
 
   /* Where it helps ---------------------------------------------------------- */
 
-  /* A strip, not a full section: one label and four short lines, framed by a rule above
-     and below so it reads as its own band between the hero and the steps. */
+  /* The last row of How it works: four everyday cases of step 3, under one rule. Quiet on
+     purpose. As a band of its own, or in large type, it competed with the sections around it. */
   .where {
-    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
-  }
-
-  .where-grid {
     display: grid;
     gap: clamp(1.25rem, 2.5vw, 1.75rem);
-  }
-
-  .where-grid::before,
-  .where-grid::after {
-    content: '';
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--line-strong);
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-top: 1px solid var(--line);
   }
 
   .where .eyebrow {
@@ -541,11 +630,86 @@ const structuredData = {
     }
   }
 
-  /* On a wide screen the label sits beside the four, which keeps the strip one row tall. */
+  /* On a wide screen the label sits beside the four, which keeps the row one line tall. */
   @media (min-width: 1000px) {
-    .where-grid {
+    .where {
       grid-template-columns: 9.5rem minmax(0, 1fr);
       align-items: baseline;
+    }
+  }
+
+  /* What it does ------------------------------------------------------------ */
+
+  /* Ruled rows, like the privacy promises: the words do the work, so no icons and no boxes.
+     On a wide screen the three groups share one grid through subgrid, so a two-line feature
+     in one column moves the rule beside it too, and every row stays level. */
+  .feature-grid {
+    display: grid;
+    gap: 2.5rem clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .feature-group {
+    display: grid;
+    align-content: start;
+  }
+
+  .feature-group h3 {
+    padding-bottom: 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+  }
+
+  .feature {
+    padding-block: 1.1rem 1.3rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .feature h4 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .feature p {
+    margin-top: 0.3rem;
+    max-width: 34ch;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .feature-note {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+  }
+
+  /* A tablet has room for two features side by side, under each group's label. */
+  @media (min-width: 720px) and (max-width: 999px) {
+    .feature-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3.5vw, 3rem);
+    }
+
+    .feature-group h3 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(5, auto);
+      row-gap: 0;
+    }
+
+    .feature-group {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
     }
   }
 

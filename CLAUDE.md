@@ -39,6 +39,13 @@ most in the FAQ, the privacy rows and `/privacy`.
   whose heading already says it is clutter, so it does not. The one exception, asked for on
   2026-11-24: the four places in *Where it helps* carry a plain green line icon inline with
   their heading, to catch the eye on the way down. No chip, no tinted square.
+- **What it does comes straight after the hero** and lists every feature in three ruled groups
+  of four, with plain labels (*Locking*, *Unlocking and pausing*, *Other features*). Labels that
+  sold, like "Stays out of your way", read as marketing (2026-12-22). Each line was checked
+  against the app; a new feature gets a line only after the same check.
+- **Where it helps is the last row of How it works:** four everyday cases of step 3, small, under
+  one light rule. As a strip under the hero it pushed the feature list down; in large type above
+  the price it was far too loud (2026-12-22).
 - **No uniform card grids.** Four identical rounded boxes each with a tinted icon square
   reads as filler. Hairline-divided rows in a two-column block read as considered.
 - **Controls copied from the app should look like the app's.** The mode switch is
