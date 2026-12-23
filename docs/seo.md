@@ -29,6 +29,12 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 2. **Bing Webmaster Tools:** sign in at bing.com/webmasters, add macaway.app (importing it from
    Search Console saves the verification), and submit the sitemap.
 
+3. **Links from other sites.** For a new domain these help indexing most, and they are the
+   only way into Brave. Link macaway.app from the READMEs of `macaway-releases` and
+   `homebrew-tap` on GitHub, from your LinkedIn and portfolio, and list MacAway on
+   AlternativeTo as an alternative to Near Lock, BLEUnlock and Unlock. Product Hunt and
+   MacUpdate when there is time.
+
 ## Backlog
 
 1. **A page for an AirTag on your keys.** Since 2026-12-23 it is tested: the owner followed an
@@ -57,7 +63,8 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
   redirecting internal links and the lost-key description.
 - Fixed two of those. The home description is 152 characters, so Google shows all of it. Page
   links keep their trailing slash, so they no longer redirect (`link()` in `src/lib/links.ts`).
-- IndexNow set up: key file in `public/`, sitemap sent after the deploy.
+- IndexNow set up: key file in `public/`, all 5 sitemap pages sent after the deploy (202,
+  accepted). The checker now passes on the live site, apart from the lost-key description.
 
 ### 2026-12-22
 
