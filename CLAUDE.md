@@ -169,6 +169,10 @@ Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on a
 
 ## Search engines
 
+`docs/seo.md` logs what was done for search, the accounts, the backlog and what waits on Robert.
+The `seo` skill (`~/.claude/skills/seo`) holds the checklist and a checker for the live site.
+Add to the log whenever a title, description, page, share image or icon changes.
+
 Decided on 2026-12-23, after another agent's SEO proposal:
 
 - The title and the meta description carry the words people search for: *lock your Mac
