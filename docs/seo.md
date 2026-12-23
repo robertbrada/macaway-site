@@ -16,7 +16,7 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 |---|---|---|---|
 | Google Search Console | set up | 2026-10-14 | Domain property, TXT record on the Cloudflare zone. Sitemap: Robert was asked to submit it on 2026-12-16; not confirmed. |
 | Bing Webmaster Tools | not set up | | Also how the site gets into DuckDuckGo |
-| IndexNow | not set up | | Cloudflare Crawler Hints will not do it: the site is served by a Worker |
+| IndexNow | set up | 2026-12-23 | Key file `public/26b346568e77d21fafcb7360c5ea3dbf.txt`. Send the sitemap after each deploy that changes pages (command in `CLAUDE.md`). Crawler Hints would not do it: the site is served by a Worker. |
 | Brave, Apple | nothing to set up | | |
 
 ## Waiting on Robert
@@ -31,20 +31,13 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 
 ## Backlog
 
-1. **Shorten the home page's meta description.** It is 217 characters, so Google cuts off "14
-   days free, then $14.99 once". Aim for 160 or fewer.
-2. **Internal links lose their trailing slash.** `link()` in `src/lib/links.ts` strips it, so
-   `/privacy`, `/terms` and `/how-to-lock-your-mac` each answer with a redirect to the address
-   with the slash. Keep the slash for page paths. Mind `link(BUY_PATH)`, which the worker serves.
-3. **IndexNow:** add a key file to `public/`, then send the sitemap with
-   `~/.claude/skills/seo/scripts/indexnow.py` after each deploy.
-4. **A page for an AirTag on your keys.** Since 2026-12-23 it is tested: the owner followed an
+1. **A page for an AirTag on your keys.** Since 2026-12-23 it is tested: the owner followed an
    AirTag and AirPods and both locked the Mac. Nobody else sells this angle clearly.
-5. **A comparison page,** once Search Console shows which competitor names people search for.
+2. **A comparison page,** once Search Console shows which competitor names people search for.
    Every fact about the other app needs a source and a date, and ProximityLock must be in it.
-6. **A changelog page.** It shows the app is maintained. The appcast only holds the last three
+3. **A changelog page.** It shows the app is maintained. The appcast only holds the last three
    releases, so the history comes from the app repo.
-7. The lost-key page's description is 41 characters. It is a utility page, so this matters
+4. The lost-key page's description is 41 characters. It is a utility page, so this matters
    little.
 
 ## Log
@@ -61,7 +54,10 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 - New page `/how-to-lock-your-mac/`: the ways macOS locks a Mac, then how to make it lock when
   you walk away. Linked from the footer, the sitemap and llms.txt (`90d5506`).
 - The checker's first run: everything passes except the home page's description length, the
-  redirecting internal links and the lost-key description (Backlog 1, 2 and 7).
+  redirecting internal links and the lost-key description.
+- Fixed two of those. The home description is 152 characters, so Google shows all of it. Page
+  links keep their trailing slash, so they no longer redirect (`link()` in `src/lib/links.ts`).
+- IndexNow set up: key file in `public/`, sitemap sent after the deploy.
 
 ### 2026-12-22
 

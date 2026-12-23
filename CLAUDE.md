@@ -173,6 +173,10 @@ Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on a
 The `seo` skill (`~/.claude/skills/seo`) holds the checklist and a checker for the live site.
 Add to the log whenever a title, description, page, share image or icon changes.
 
+After a deploy that adds or changes pages, tell Bing, Seznam and the other IndexNow engines:
+`python3 -I ~/.claude/skills/seo/scripts/indexnow.py https://macaway.app 26b346568e77d21fafcb7360c5ea3dbf --sitemap`.
+It needs `public/26b346568e77d21fafcb7360c5ea3dbf.txt`, so keep that file.
+
 Decided on 2026-12-23, after another agent's SEO proposal:
 
 - The title and the meta description carry the words people search for: *lock your Mac

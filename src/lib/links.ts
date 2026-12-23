@@ -3,8 +3,12 @@
 // leading slash would 404.
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-/** A page or asset path, without a leading slash. `link('')` is the home page. */
-export const link = (path: string) => `${base}/${path}`.replace(/\/$/, '') || '/';
+/**
+ * A page or asset path, without a leading slash. `link('')` is the home page. Give a page its
+ * trailing slash, `link('privacy/')`, because that is its address: without it, every click
+ * is a redirect.
+ */
+export const link = (path: string) => `${base}/${path}`;
 
 /**
  * Where people write in, through Cloudflare Email Routing. Five places point at it, including
