@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { link } from '../lib/links';
+import { PRICE, TRIAL_DAYS } from '../lib/pricing';
+
+// The macOS steps come from Apple's help pages for macOS 27: "Lock the screen of your Mac",
+// "Change Lock Screen settings on Mac", "Use hot corners on Mac", "Unlock your Mac and approve
+// requests with Apple Watch" and "Mac keyboard shortcuts". Check them, and the date below, when
+// Apple renames a setting.
+const checked = '23 December 2026, on macOS 27';
+---
+
+<Base
+  title="How to lock your Mac, by hand or when you walk away"
+  description="The ways macOS can lock your Mac, why none of them notices that you left, and how to make it lock when you walk away."
+>
+  <article class="doc">
+    <div class="wrap">
+      <header class="doc-head">
+        <h1>How to lock your Mac</h1>
+        <p class="lede">
+          macOS gives you several ways to lock your Mac. None of them notices that you walked
+          away. Here they are, then how to make your Mac lock when you leave.
+        </p>
+        <p class="updated">Checked {checked}</p>
+      </header>
+
+      <section>
+        <h2>Lock it yourself, in one step</h2>
+        <ul class="plain">
+          <li>Press <strong>Control-Command-Q</strong>.</li>
+          <li>Choose <strong>Lock Screen</strong> from the Apple menu.</li>
+          <li>Press <strong>Touch ID</strong>, if your Mac or your keyboard has it.</li>
+          <li>
+            Use a hot corner. Open System Settings, then <strong>Desktop &amp; Dock</strong>,
+            then <strong>Hot Corners</strong>. Choose <strong>Lock Screen</strong> for one
+            corner. Moving the pointer into that corner locks your Mac.
+          </li>
+        </ul>
+        <p>
+          Each of these works only if you remember. It is easy to forget when you step out for a
+          call or go to order a coffee.
+        </p>
+      </section>
+
+      <section>
+        <h2>Lock it after a few minutes without use</h2>
+        <p>
+          Open System Settings, then <strong>Lock Screen</strong>. Set <strong>Require password
+          after screen saver begins or display is turned off</strong> to <strong>Immediately</strong>.
+          Then choose a time for <strong>Turn display off on battery when inactive</strong>, and
+          one for <strong>Turn display off on power adapter when inactive</strong>.
+        </p>
+        <p>
+          Your Mac then locks after that many minutes without use. A MacBook also locks when you
+          close its lid.
+        </p>
+        <p>
+          It counts minutes, not whether you are there. A short time locks your Mac while you
+          read. A long time leaves it open after you walk away.
+        </p>
+      </section>
+
+      <section>
+        <h2>Apple Watch unlocks your Mac, but does not lock it</h2>
+        <p>
+          Open System Settings, then <strong>Touch ID &amp; Password</strong> or <strong>Login
+          Password</strong>. Under <strong>Apple Watch</strong>, turn on your
+          watch. When you wear it, your Mac unlocks as soon as you press a key.
+        </p>
+        <p>
+          It does not lock your Mac when you walk away with the watch.
+        </p>
+      </section>
+
+      <section>
+        <h2>Make your Mac lock when you walk away</h2>
+        <p>
+          For that, your Mac has to notice that you left. An app can do it by following the
+          Bluetooth signal of something you carry. When the signal gets weak, the app locks your
+          Mac.
+        </p>
+        <p>
+          Several apps do this. MacAway is the one I make. It follows an iPhone,
+          Apple Watch, AirPods or an AirTag on the same Apple ID as your Mac. You install nothing
+          on them.
+        </p>
+        <ol>
+          <li>
+            Download MacAway below, or install it with Homebrew:{' '}
+            <code>brew install --cask robertbrada/tap/macaway</code>
+          </li>
+          <li>Open it, and allow Bluetooth when macOS asks.</li>
+          <li>
+            Pick what you always carry. You can pick more than one. Your Mac locks when any of
+            them leaves.
+          </li>
+          <li>
+            Walk away once and see when your Mac locks. Normal mode locks later, Strict sooner.
+            You can change the distance and the wait in each one.
+          </li>
+          <li>
+            If you like, turn on <strong>Unlock when I come back</strong> in the gear menu.
+            MacAway then types your password when your device comes back. The password stays in
+            your Mac&rsquo;s keychain.
+          </li>
+        </ol>
+        <p>
+          Keep the macOS setting from above as well. MacAway locks your Mac when you leave. macOS
+          locks it when you stay but stop using it.
+        </p>
+        <p>
+          MacAway is free for {TRIAL_DAYS} days, and you need no card. After that it costs {PRICE} once, tax
+          included, for all your Macs.
+        </p>
+        <div class="cta">
+          <DownloadButton place="guide" />
+          <a class="text-link" href={link('')}>See what else MacAway does</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Questions</h2>
+        <h3>Can my Apple Watch lock my Mac?</h3>
+        <p>
+          Not with macOS alone. MacAway can follow your watch and lock your Mac when the watch
+          leaves.
+        </p>
+        <h3>Can an AirTag lock my Mac?</h3>
+        <p>
+          Yes, with MacAway. Put the AirTag on your keys and pick it in MacAway. When you walk
+          away with your keys, your Mac locks. The AirTag has to be on the same Apple ID as your
+          Mac.
+        </p>
+        <h3>What if my phone&rsquo;s battery dies?</h3>
+        <p>
+          Your Mac locks. A flat battery counts as you walking away. MacAway then tells you why it
+          locked.
+        </p>
+      </section>
+
+      <p class="back"><a class="text-link" href={link('')}>&larr; Back to MacAway</a></p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .doc {
+    padding-block: clamp(6rem, 10vw, 8rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .doc :global(.wrap) > * {
+    max-width: 44rem;
+  }
+
+  .doc-head {
+    padding-bottom: 2.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .doc-head h1 {
+    font-size: clamp(2.5rem, 7vw, 3.75rem);
+  }
+
+  .updated {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .doc section {
+    margin-top: 3rem;
+  }
+
+  .doc h2 {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    margin-bottom: 1rem;
+  }
+
+  .doc h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .doc p {
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+
+  .doc ul,
+  .doc ol {
+    margin: 0 0 1rem;
+    padding-left: 1.6rem;
+    display: grid;
+    gap: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .doc ul.plain {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .doc ul.plain li {
+    padding-left: 1.6rem;
+    position: relative;
+  }
+
+  .doc ul.plain li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-deep);
+  }
+
+  .doc ol li::marker {
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  .doc strong {
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .doc code {
+    display: inline-block;
+    margin-top: 0.35rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: var(--bg-grey);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    user-select: all;
+    /* A small phone has no room for the whole command on one line. */
+    overflow-wrap: anywhere;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .back {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

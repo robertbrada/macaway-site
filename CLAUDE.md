@@ -1,7 +1,7 @@
 # MacAway site — house rules
 
 The site that sells MacAway, a menu bar app that locks your Mac when you walk away from it.
-Astro with no client framework — five pages, `/`, `/privacy`, `/terms`, `/thanks` and `/lost-key` — plus
+Astro with no client framework — six pages, `/`, `/how-to-lock-your-mac`, `/privacy`, `/terms`, `/thanks` and `/lost-key` — plus
 `worker/`, the Cloudflare Worker that takes the money and issues the licence keys.
 
 ## Wording
@@ -40,10 +40,12 @@ most in the FAQ, the privacy rows and `/privacy`.
   carried small green line icons from 2026-11-24, to catch the eye when they stood alone under
   the hero. Under the three drawings they made the section look busy, so they went
   (2026-12-22).
-- **What it does comes straight after the hero** and lists every feature in three ruled groups
-  of four, with plain labels (*Locking*, *Unlocking and pausing*, *Other features*). Labels that
-  sold, like "Stays out of your way", read as marketing (2026-12-22). Each line was checked
-  against the app; a new feature gets a line only after the same check.
+- **What it does comes straight after the hero**: two ruled groups with plain labels, *Locking*
+  and *Unlocking and other features*. It lists what MacAway does on its own. What you do by
+  hand (pausing one device, turning locking off for a while, sleep after locking, keyboard
+  shortcuts) went on 2026-12-23. So did *Locks if your phone dies*, which the promises and the
+  questions already say. Labels that sold, like "Stays out of your way", read as marketing
+  (2026-12-22). A new feature gets a line only after it is checked against the app.
 - **How it works ends in one quiet row** under a light rule: *Menu bar icon*, the six shields
   in a line with no box, a size below the steps, so the drawings stay what you look at.
 - **Where it helps has a green band of its own, straight after How it works:** step 3 played
@@ -172,8 +174,8 @@ Decided on 2026-12-23, after another agent's SEO proposal:
 - The title and the meta description carry the words people search for: *lock your Mac
   automatically when you walk away*, and the four devices. The H1 stays as it is. A keyword line
   under it was proposed and turned down, because it was jargon and broke the hero.
-- **No FAQPage schema.** Since August 2023 Google shows FAQ results only for well-known
-  government and health sites, so it would change nothing and be a second copy of the questions.
+- **No FAQPage schema.** Google stopped showing FAQ results in Search on 7 May 2026 (its own
+  changelog), so it would change nothing and be a second copy of the questions.
   The SoftwareApplication schema stays built from `pricing.ts`. Google shows it as a result with
   a price only once there are reviews, so leave out `aggregateRating` until real ones exist.
 - **Competitors are never named on the home page.** A page that compares MacAway with another app
@@ -229,7 +231,7 @@ PostHog counts page views and clicks. `src/lib/analytics.ts` is all of it, start
 - **One listener counts every link, button and FAQ question**, so a new button is counted
   without a call being added for it. `data-track="download"` names that element's event
   `download_clicked`; anything without one is `link_clicked`. `data-track-place` is how the
-  four Download buttons are told apart.
+  Download buttons are told apart.
 - **No autocapture, no session replay, and no cookie**, whatever the PostHog project's own
   settings say. `persistence: 'memory'` is why the site needs no consent banner; the cost is
   that someone counts as new on every page load, so visitor counts are really visit counts.

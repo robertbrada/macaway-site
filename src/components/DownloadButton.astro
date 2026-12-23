@@ -14,8 +14,8 @@ import { DOWNLOAD_URL } from '../lib/pricing';
 interface Props {
   label?: string;
   small?: boolean;
-  /** Which of the four buttons this is, so the click event says which one was pressed. */
-  place?: 'header' | 'hero' | 'pricing' | 'thanks';
+  /** Which button this is, so the click event says which one was pressed. */
+  place?: 'header' | 'hero' | 'pricing' | 'thanks' | 'guide';
   /** `false` shows a touch screen nothing: the header's fixed bar has no room for the button. */
   showOnTouch?: boolean;
   /** A line under it on a touch screen, for what the button cannot say. */

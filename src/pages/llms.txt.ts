@@ -51,6 +51,7 @@ can type it. Turning unlocking off deletes the password.
 ## Links
 
 - Home: https://macaway.app
+- How to lock your Mac, by hand or when you walk away: https://macaway.app/how-to-lock-your-mac
 - Privacy: https://macaway.app/privacy
 - Terms: https://macaway.app/terms
 - Lost licence key: https://macaway.app/lost-key${DOWNLOAD_URL ? `\n- Download: ${DOWNLOAD_URL}` : ''}

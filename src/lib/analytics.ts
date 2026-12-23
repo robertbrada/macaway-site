@@ -31,7 +31,7 @@ const CLICKABLE = 'a, button, summary';
 
 const textOf = (el: Element) => (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
 
-/** `data-track-place` wins, because the Download button sits in four places. */
+/** `data-track-place` wins, because the Download button sits in several places. */
 function placeOf(el: Element) {
   const marked = el.closest<HTMLElement>('[data-track-place]');
   if (marked) return marked.dataset.trackPlace;
