@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import { link } from '../lib/links';
 
-const updated = '10 November 2026';
+const updated = '23 December 2026';
 ---
 
 <Base
@@ -29,8 +29,8 @@ const updated = '10 November 2026';
             its own update feed.
           </li>
           <li>
-            To lock, it needs one permission: Bluetooth. Unlocking, if you turn it on, also
-            needs Accessibility.
+            To lock, it needs one permission: Bluetooth. Any other permission is for an extra
+            that is off until you turn it on, and MacAway asks for it only then.
           </li>
           <li>
             MacAway does not know your password unless you turn on unlocking. Then it keeps it in
@@ -53,8 +53,9 @@ const updated = '10 November 2026';
           </li>
           <li>
             <strong>Your settings.</strong> Your modes, with their names and numbers, and which
-            one is in use. Whether MacAway is paused, whether it starts at login, and whether
-            unlocking is on.
+            one is in use. If you switch modes by Wi-Fi network, the names of the networks you
+            added. Whether MacAway is paused, whether it starts at login, and whether unlocking
+            is on.
           </li>
           <li>
             <strong>Your login password, only if you turn on unlocking.</strong> It is kept in
@@ -100,15 +101,23 @@ const updated = '10 November 2026';
         <h2>What it asks for</h2>
         <p>
           Bluetooth. MacAway uses it to read how strong the signal from your device is, once a
-          second.
+          second. Locking needs nothing more.
         </p>
         <p>
-          If you turn on unlocking, it also asks for Accessibility. That is what lets it type your
-          password at the lock screen. Until you turn unlocking on, it does not ask.
+          Two extras need one more permission each. Both are off until you turn them on, and
+          MacAway does not ask before then.
         </p>
         <p>
-          It does not ask for your camera, your microphone, your location, your contacts or your
-          files.
+          <strong>Accessibility, if you turn on unlocking.</strong> That is what lets it type your
+          password at the lock screen.
+        </p>
+        <p>
+          <strong>Location, if you turn on switching modes by Wi-Fi network.</strong> macOS shares
+          the name of a Wi-Fi network only with apps allowed to use Location. MacAway reads that
+          name. It never asks where your Mac is.
+        </p>
+        <p>
+          It does not ask for your camera, your microphone, your contacts or your files.
         </p>
       </section>
 

@@ -100,7 +100,7 @@ const questions = [
   {
     question: 'Is MacAway safe?',
     answer:
-      'To lock your Mac, it needs only Bluetooth. Unlocking is off until you turn it on, and then your password stays in your Mac’s keychain. The only thing MacAway contacts is its own update feed, and nothing about you or your devices is sent. You can check that yourself with a free firewall such as LuLu.',
+      'To lock your Mac, it needs only Bluetooth. Any other permission is for an extra you turn on yourself. Unlocking is off until you turn it on, and then your password stays in your Mac’s keychain. The only thing MacAway contacts is its own update feed, and nothing about you or your devices is sent. You can check that yourself with a free firewall such as LuLu.',
   },
   {
     question: 'Do I need to install anything on my phone?',
@@ -212,7 +212,7 @@ const promises = [
   },
   {
     title: 'Locking needs only Bluetooth',
-    line: 'Not your camera, not your location, not your files. If you turn on unlocking, it also needs Accessibility, so it can type your password.',
+    line: 'Not your camera, not your microphone, not your files. Two extras ask for one more permission, and only when you turn them on: Accessibility to unlock, and Location to read your Wi-Fi network’s name.',
   },
   {
     title: "If it can't tell, it locks",

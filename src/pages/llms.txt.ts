@@ -44,9 +44,12 @@ only after a device it follows has gone away and come back.
 
 ## Privacy
 
-Everything MacAway remembers stays on your Mac. To lock, it needs only Bluetooth. If you turn on
-unlocking, it keeps your login password in the Mac's keychain and asks for Accessibility so it
-can type it. Turning unlocking off deletes the password.
+Everything MacAway remembers stays on your Mac. To lock, it needs only Bluetooth. Any other
+permission is for an extra that is off until you turn it on. If you turn on unlocking, it keeps
+your login password in the Mac's keychain and asks for Accessibility so it can type it. Turning
+unlocking off deletes the password. If you turn on switching modes by Wi-Fi network, it asks for
+Location, because macOS shares a network's name only with apps allowed to use it. MacAway never
+asks where the Mac is.
 
 ## Links
 
