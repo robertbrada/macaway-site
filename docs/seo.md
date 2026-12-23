@@ -22,9 +22,9 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 ## Waiting on Robert
 
 1. **Links from other sites.** For a new domain these help indexing most, and they are the
-   only way into Brave. Done: the portfolio, and both GitHub repos. Still to do:
-   - Add MacAway to the *Featured* section of your own LinkedIn profile.
-   - List MacAway on AlternativeTo as an alternative to Near Lock, BLEUnlock and Unlock.
+   only way into Brave. Done: the portfolio, both GitHub repos and LinkedIn. Still to do:
+   - AlternativeTo: submitted on 2026-12-23, waiting for approval. Once it is up, list it as an
+     alternative to Near Lock, BLEUnlock and Unlock.
    - Product Hunt and MacUpdate when there is time.
 2. **In a week or two:** look at the Pages report in Search Console and in Bing Webmaster Tools.
    Note here which pages are indexed.
@@ -47,6 +47,8 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
   `/how-to-lock-your-mac/`, and set up Bing Webmaster Tools with the sitemap.
 - `macaway-releases` and `homebrew-tap` on GitHub: the Website field is now
   https://macaway.app, and both READMEs link it and name all four devices.
+- Robert added macaway.app to *Vybrané* (Featured) on his LinkedIn profile, as a card with the
+  share image. MacAway submitted to AlternativeTo.
 
 - Another agent's SEO proposal was reviewed. What was taken and turned down is in `CLAUDE.md`,
   *Search engines*.
