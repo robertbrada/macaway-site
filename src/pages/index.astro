@@ -39,7 +39,7 @@ const featureGroups = [
     features: [
       {
         title: 'Follows several devices',
-        line: 'Your iPhone and Apple Watch at the same time. Your Mac locks when any of them leaves.',
+        line: 'For example, your iPhone and an AirTag on your keys. Your Mac locks when any of them leaves.',
       },
       {
         title: 'Locks if your phone dies',
@@ -114,6 +114,11 @@ const trialStops = [
 // numbers are the app's defaults; check them in the app repo when they change.
 const questions = [
   {
+    question: 'Does macOS lock my Mac when I walk away?',
+    answer:
+      'Not by itself. macOS can lock your Mac after you stop using it for a while. An Apple Watch can unlock it. But nothing in macOS notices that you left. MacAway adds that.',
+  },
+  {
     question: 'Is MacAway on the App Store?',
     answer:
       'No. You download it straight from this page, or install it with Homebrew. It is signed and checked by Apple, so macOS opens it like any other app.',
@@ -126,7 +131,7 @@ const questions = [
   {
     question: 'Do I need to install anything on my phone?',
     answer:
-      'No. There is nothing to install and nothing to set up. Your Mac does all the work. You only pick which device it should follow.',
+      'No. There is nothing to install and nothing to set up. Your Mac does all the work. You only pick which device it should follow: your iPhone, Apple Watch, AirPods or AirTag.',
   },
   {
     question: 'How does it know I walked away?',
@@ -155,7 +160,7 @@ const questions = [
   {
     question: 'Does it work with an Android phone?',
     answer:
-      'Not yet. Today MacAway only follows Apple devices, like an iPhone or an Apple Watch. Want it on Android? Write to',
+      'Not yet. Today MacAway only follows Apple devices, like an iPhone, Apple Watch, AirPods or an AirTag. Want it on Android? Write to',
     endsWithEmail: true,
   },
   {
@@ -260,8 +265,8 @@ const structuredData = {
 ---
 
 <Base
-  title="MacAway: your Mac locks when you walk away"
-  description="MacAway is a menu bar app that locks your Mac when you step away, and can unlock it when you come back. It follows a device you already carry over Bluetooth. No account, no server, nothing to install on your phone."
+  title="MacAway: lock your Mac automatically when you walk away"
+  description={`MacAway is a menu bar app. It locks your Mac when you walk away with your iPhone, Apple Watch, AirPods or AirTag, and can unlock it when you come back. Nothing to install on your phone. ${TRIAL_DAYS} days free, then ${PRICE} once.`}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 

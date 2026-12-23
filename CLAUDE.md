@@ -127,6 +127,10 @@ site's own older copy is not evidence.
 
 Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on any of it:
 
+- **AirPods and an AirTag can be followed like a phone.** The app offers any Apple device macOS
+  can name (`CentralController.noteCandidate`), and both answer `readRSSI` (V19 in the app's
+  `docs/hardware-findings.md`). The owner followed both and they locked on 2026-12-23. MacAway
+  connects to each device it follows to read its signal, so never write that it "only listens".
 - The app contacts one thing: its own update feed at `macaway.app/appcast.xml`, through
   Sparkle. Nothing else — no analytics, and the licence is checked on the Mac. Any claim that
   it "connects to nothing" is now wrong.
@@ -160,6 +164,25 @@ Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on a
   invites the question of whether a lock holds.
 - `src/components/GearMenu.astro` copies the gear menu item for item from
   `MenuContentView.settingsMenu`. Change it when that menu changes.
+
+## Search engines
+
+Decided on 2026-12-23, after another agent's SEO proposal:
+
+- The title and the meta description carry the words people search for: *lock your Mac
+  automatically when you walk away*, and the four devices. The H1 stays as it is. A keyword line
+  under it was proposed and turned down, because it was jargon and broke the hero.
+- **No FAQPage schema.** Since August 2023 Google shows FAQ results only for well-known
+  government and health sites, so it would change nothing and be a second copy of the questions.
+  The SoftwareApplication schema stays built from `pricing.ts`. Google shows it as a result with
+  a price only once there are reviews, so leave out `aggregateRating` until real ones exist.
+- **Competitors are never named on the home page.** A page that compares MacAway with another app
+  may come later. Every fact about the other app needs a source and a date. EU rules allow
+  comparative advertising only when it is objective and can be checked. ProximityLock, the
+  closest match, belongs in any such comparison.
+- Turned down: separate pages for coworking and for offices. They repeat *Where it helps*, and
+  Google rates pages written for each variant of a search badly. A footer full of links went
+  for the same reason.
 
 ## The worker
 

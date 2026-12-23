@@ -13,9 +13,9 @@ import {
 // Built from pricing.ts so the price here cannot drift from the price on the page.
 const body = `# MacAway
 
-MacAway locks your Mac when you walk away from it. It follows an iPhone or Apple Watch you
-already carry, over Bluetooth, and locks the screen when that device moves out of range or
-stops answering.
+MacAway locks your Mac when you walk away from it. It follows an iPhone, Apple Watch, AirPods
+or AirTag you already carry, over Bluetooth, and locks the screen when that device moves out of
+range or stops answering.
 
 ## Facts
 
@@ -29,8 +29,8 @@ stops answering.
 ## How it works
 
 The Mac is the Bluetooth central and measures the distance itself. Nothing is installed on the
-phone or the watch and they need no app: any iPhone or Apple Watch signed in to the same Apple
-ID works. There is no account and no server, and the only thing the app contacts is its own
+device and it needs no app: any iPhone, Apple Watch, AirPods or AirTag on the same Apple ID
+works. There is no account and no server, and the only thing the app contacts is its own
 update feed.
 
 When MacAway cannot tell where you are, it locks. That is deliberate. A false lock costs one
@@ -40,7 +40,7 @@ How far you can walk and how long it waits are set by modes. A Mac starts with t
 Strict, and you can rename them, change their numbers or add your own.
 
 MacAway can also unlock the Mac when you come back. This is off until you turn it on, and works
-only after your phone or watch has gone away and come back.
+only after a device it follows has gone away and come back.
 
 ## Privacy
 
