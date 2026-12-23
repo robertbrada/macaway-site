@@ -146,7 +146,7 @@ Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on a
   `NSBluetoothAlwaysUsageDescription`, and locking needs nothing else. Auto-unlock adds
   Accessibility, which has no plist key: macOS asks only when auto-unlock is turned on
   (`GuardController.turnOnAutoUnlock`). "One permission" is true of locking only.
-  From the release after 1.4.1 (not out on 2026-12-23), switching modes by Wi-Fi network adds
+  From 1.5.0 (released 2026-12-23), switching modes by Wi-Fi network adds
   Location: `NSLocationUsageDescription`, `NSLocationWhenInUseUsageDescription` and the
   `com.apple.security.personal-information.location` entitlement. macOS asks only when the rule
   is turned on (`GuardController.setModeByNetwork`). The app reads the network's name
