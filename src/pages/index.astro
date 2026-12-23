@@ -30,9 +30,8 @@ const places = [
   { title: 'Offices', you: 'Go to a meeting.', mac: 'Nobody can read your email.' },
 ] as const;
 
-// Everything the app does, near the top, so nobody has to guess. Each line was checked against
-// the app's source on 2026-12-22; check again before adding one. Three groups of four, so the
-// rows line up across the columns.
+// What MacAway does on its own. What you do by hand is left out (see CLAUDE.md). Each line was
+// checked against the app's source on 2026-12-22; check again before adding one.
 const featureGroups = [
   {
     label: 'Locking',
@@ -42,58 +41,33 @@ const featureGroups = [
         line: 'For example, your iPhone and an AirTag on your keys. Your Mac locks when any of them leaves.',
       },
       {
-        title: 'Locks if your phone dies',
-        line: 'No signal counts as walking away. If your Mac’s own Bluetooth is off, it can’t lock, and the menu says so.',
-      },
-      {
         title: 'Modes',
         line: 'Normal locks later, Strict sooner. Change the distance and the wait, or add your own.',
       },
       {
-        title: 'Modes by time of day',
-        line: 'One schedule for every day. For example, Strict from 9 to 5 and Normal at other times.',
+        title: 'Automatic schedule',
+        line: 'Switches modes by the time of day. For example, Strict from 9 to 5 and Normal at other times.',
+      },
+      {
+        title: 'Shows why it locked',
+        line: 'After a lock that looks wrong, it shows the reading that caused it and offers to lock less easily.',
       },
     ],
   },
   {
-    label: 'Unlocking and pausing',
+    label: 'Unlocking and other features',
     features: [
       {
         title: 'Unlocks when you come back',
         line: 'It types your password for you. Off until you turn it on. The password stays in your Mac’s keychain.',
       },
       {
-        title: 'Pause one device',
-        line: 'For a phone left on its charger. Your other devices still lock your Mac.',
-      },
-      {
-        title: 'Turn locking off for a while',
-        line: 'For 15 minutes to 2 hours, or until you turn it back on.',
-      },
-      {
         title: 'Screen Sharing',
         line: 'Your Mac does not lock while you use it from another computer.',
-      },
-    ],
-  },
-  {
-    label: 'Other features',
-    features: [
-      {
-        title: 'Shows why it locked',
-        line: 'After a lock that looks wrong, it shows the reading that caused it and offers to lock less easily.',
       },
       {
         title: 'Caffeine',
         line: 'Keeps your Mac awake for up to 12 hours, or until you turn it off. It still locks when you leave.',
-      },
-      {
-        title: 'Sleep after locking',
-        line: 'Your Mac goes to sleep a minute after it locks, if you are still away. Off until you turn it on.',
-      },
-      {
-        title: 'Keyboard shortcuts',
-        line: 'Open MacAway, or turn locking or Caffeine on and off, from any app.',
       },
     ],
   },
@@ -276,7 +250,7 @@ const structuredData = {
     <div class="wrap">
       <div class="head rise">
         <h2>What it does</h2>
-        <p class="lede">Everything MacAway can do, in one list.</p>
+        <p class="lede">The main things MacAway does for you.</p>
       </div>
 
       <div class="feature-grid rise">
@@ -726,7 +700,7 @@ const structuredData = {
   /* What it does ------------------------------------------------------------ */
 
   /* Ruled rows, like the privacy promises: the words do the work, so no icons and no boxes.
-     On a wide screen the three groups share one grid through subgrid, so a two-line feature
+     On a wide screen the two groups share one grid through subgrid, so a two-line feature
      in one column moves the rule beside it too, and every row stays level. */
   .feature-grid {
     display: grid;
@@ -787,7 +761,7 @@ const structuredData = {
 
   @media (min-width: 1000px) {
     .feature-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(5, auto);
       row-gap: 0;
     }
