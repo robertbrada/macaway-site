@@ -778,6 +778,8 @@ const structuredData = {
   /* The same grid as the modes section above, mirrored, so the two line up. */
   .unlock {
     display: grid;
+    /* Never wider than the screen, or the picture stretches the page on a phone. */
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: center;
   }
@@ -1060,7 +1062,7 @@ const structuredData = {
     font-weight: 600;
   }
 
-  /* Dark, like the app's own menu, so the price reads as the one thing to act on. */
+  /* The one dark block on the page, so the price reads as the one thing to act on. */
   .price-panel {
     padding: clamp(1.75rem, 4vw, 2.5rem);
     border-radius: var(--radius-xl);
@@ -1437,7 +1439,10 @@ const structuredData = {
   @media (max-width: 899px) {
     .panel-slot {
       order: 2;
-      max-width: none;
+      /* No wider than a menu, and centred like the other two pictures of the app. */
+      justify-self: center;
+      width: 100%;
+      max-width: 27rem;
     }
   }
 </style>

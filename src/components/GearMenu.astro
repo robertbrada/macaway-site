@@ -1,6 +1,7 @@
 ---
-// A picture of where "Unlock when I come back" lives: the end of MacAway's menu and the gear
-// menu it opens. The items copy the app's gear menu (MenuContentView.swift); keep them in step.
+// A picture of where "Unlock when I come back" lives: the end of MacAway's menu, in light mode,
+// and the gear menu it opens. The items copy the app's gear menu (MenuContentView.swift); keep
+// them in step.
 import Icon from './Icon.astro';
 import { APP_VERSION } from '../lib/pricing';
 
@@ -19,15 +20,26 @@ const items = [
 ---
 
 <div
-  class="scene"
+  class="scene mac-screen"
   role="img"
   aria-label="The gear at the bottom of the MacAway menu, open, with Unlock when I come back turned on."
 >
-  <div class="menu-end">
-    <span class="footer">
-      <span>{APP_VERSION ? `MacAway ${APP_VERSION}` : 'MacAway'}</span>
-      <span class="gear"><Icon name="gear" size={18} /></span>
-    </span>
+  <div class="menu-shadow">
+    <div class="menu-end">
+      <span class="actions">
+        <span>
+          <svg viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" /></svg> Add mode
+        </span>
+        <span class="panels">
+          <span>Schedule <svg viewBox="0 0 10 10"><path d="M3 1 7 5 3 9" /></svg></span>
+          <span>Advanced <svg viewBox="0 0 10 10"><path d="M3 1 7 5 3 9" /></svg></span>
+        </span>
+      </span>
+      <span class="footer">
+        <span>{APP_VERSION ? `MacAway ${APP_VERSION}` : 'MacAway'}</span>
+        <span class="gear"><Icon name="gear" size={19} /></span>
+      </span>
+    </div>
   </div>
 
   <div class="gear-menu">
@@ -37,7 +49,7 @@ const items = [
           <span class="divider" />
         ) : (
           <span class:list={['item', { highlighted: 'highlighted' in item }]}>
-            <span class="check">{'checked' in item ? '✓' : ''}</span>
+            <span class="check">{'checked' in item && <Icon name="check" size={14} />}</span>
             <span class="label">{item.label}</span>
             {'shortcut' in item && <span class="shortcut">{item.shortcut}</span>}
           </span>
@@ -48,101 +60,131 @@ const items = [
 </div>
 
 <style>
+  /* The same slice of a Mac's screen as the hero's. */
   .scene {
+    --inset: 1.5rem;
+
     display: grid;
-    width: 20rem;
+    justify-self: center;
+    width: 25.5rem;
     max-width: 100%;
+    padding: 0 var(--inset) 2rem;
+    overflow: hidden;
+    font-family: var(--app-font);
     font-size: 0.9375rem;
     line-height: 1.3;
-    color: #fff;
+    color: var(--app-ink);
   }
 
   /* The bottom of MacAway's menu ------------------------------------------- */
 
+  /* Round the menu, not on it: the fade below would cut its own shadow off. */
+  .menu-shadow {
+    filter: var(--shadow-shot);
+  }
+
   /* Fades in at the top, so it reads as the end of a longer menu. */
   .menu-end {
-    --fade-height: 0.8rem;
-    --fade-mask: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(0 0 0 / 0.7) calc(var(--fade-height) / 3),
-      #000 var(--fade-height)
-    );
+    --fade: linear-gradient(to bottom, transparent 0.6rem, #000 4.2rem);
 
-    display: grid;
-    padding: var(--fade-height) 1.15rem 0.5rem;
+    padding: 2.1rem 1.3rem 0.7rem;
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    background: var(--bg-dark);
-    box-shadow: var(--shadow-lg);
-    -webkit-mask-image: var(--fade-mask);
-    mask-image: var(--fade-mask);
+    background: var(--app-bg);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+
+  .actions,
+  .panels {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .actions {
+    font-size: 0.8125rem;
+    color: var(--app-muted);
+  }
+
+  .actions svg {
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.08em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.05;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-    font-size: 0.875rem;
-    color: var(--ink-on-dark-muted);
+    margin-top: 1.1rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--app-line);
+    font-size: 0.8125rem;
+    color: var(--app-faint);
   }
 
-  /* Pressed, and ringed in the same green as the item it opens. */
+  /* Pressed, because its menu is open. */
   .gear {
     display: grid;
     place-items: center;
     width: 2rem;
     height: 2rem;
-    margin-right: -0.4rem;
+    margin-right: -0.45rem;
     border-radius: 8px;
-    background: rgb(255 255 255 / 0.12);
-    box-shadow: 0 0 0 1.5px var(--green);
-    color: #fff;
+    background: rgb(0 0 0 / 0.08);
+    color: var(--app-ink);
   }
 
   /* The menu that opens from the gear -------------------------------------- */
 
-  /* Drawn over the faded menu above, with a darker shadow to stand apart from it. */
   .gear-menu {
     position: relative;
-    z-index: 1;
     justify-self: end;
     display: grid;
     width: max-content;
     max-width: 100%;
-    margin-top: -0.35rem;
-    margin-right: 0.35rem;
+    margin-top: -0.5rem;
+    margin-right: 0.85rem;
     padding: 0.35rem;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: var(--radius);
-    background: var(--bg-dark);
-    box-shadow:
-      0 14px 30px rgb(0 0 0 / 0.28),
-      0 2px 6px rgb(0 0 0 / 0.12);
+    border-radius: 13px;
+    background: var(--app-bg);
+    box-shadow: var(--app-shadow);
   }
 
   .item {
     display: grid;
     grid-template-columns: 1.1em minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 0.35rem;
     padding: 0.32em 0.85em 0.32em 0.6em;
-    border-radius: 7px;
+    border-radius: 8px;
+  }
+
+  .check {
+    display: grid;
+  }
+
+  .check :global(.icon) {
+    stroke-width: 2.6;
   }
 
   .highlighted {
-    background: var(--green);
-    color: var(--green-ink);
+    background: var(--app-blue);
+    color: #fff;
   }
 
   .shortcut {
     padding-left: 2.5rem;
-    color: var(--ink-on-dark-muted);
+    color: var(--app-muted);
   }
 
   .divider {
     margin: 0.3rem 0.75rem;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
+    border-top: 1px solid var(--app-line);
   }
 </style>

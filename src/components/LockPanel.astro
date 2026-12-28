@@ -1,6 +1,6 @@
 ---
-// The app menu's Advanced view, rebuilt in HTML so it can be handled and can wear this
-// site's colours instead of the system accent. Every number here mirrors
+// The app menu's Advanced view in light mode, rebuilt in HTML so it can be handled. It wears the
+// Mac's own font and blue, like the menu in the hero. Every number here mirrors
 // LockMode.swift in the app repo — Normal is -80 dBm / 15 s, Strict -65 dBm / 5 s, and both
 // unlock at -60 dBm.
 //
@@ -76,18 +76,23 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
 
   <!-- As in the app, but not clickable here: Advanced is always open. -->
   <p class="mode-actions" aria-hidden="true">
-    <span>+ Add mode</span>
+    <span class="add">
+      <svg viewBox="0 0 10 10">
+        <path d="M5 1v8M1 5h8" fill="none" stroke="currentColor" stroke-linecap="round" />
+      </svg>
+      Add mode
+    </span>
     <span class="panel-buttons">
       <span>
         Schedule
-        <svg viewBox="0 0 10 10" width="0.7em" height="0.7em">
-          <path d="M3.5 2 6.5 5 3.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <svg viewBox="0 0 10 10">
+          <path d="M3 1 7 5 3 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
       <span class="advanced">
         Advanced
-        <svg viewBox="0 0 10 10" width="0.7em" height="0.7em">
-          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <svg viewBox="0 0 10 10">
+          <path d="M1 3 5 7 9 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
     </span>
@@ -166,16 +171,13 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
 
 <style>
   .panel {
-    --accent: var(--green);
-    --panel-muted: #93a79b;
-    --rail: rgb(255 255 255 / 0.16);
-
     padding: 1.2rem 1.3rem 1.5rem;
     border-radius: var(--radius-lg);
-    background: var(--bg-dark);
-    color: #fff;
-    box-shadow: var(--shadow-lg);
-    font-size: 0.9375rem;
+    background: var(--app-bg);
+    color: var(--app-ink);
+    box-shadow: var(--app-shadow);
+    font-family: var(--app-font);
+    font-size: 0.875rem;
     line-height: 1.4;
   }
 
@@ -194,16 +196,15 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     padding: 0.4rem 0;
     border: 0;
     background: none;
-    color: #fff;
+    color: inherit;
     font: inherit;
     font-size: 1rem;
-    font-weight: 500;
     text-align: left;
     cursor: pointer;
   }
 
   .mode:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--app-blue);
     outline-offset: 2px;
     border-radius: 7px;
   }
@@ -211,25 +212,25 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
   .dot {
     width: 18px;
     height: 18px;
-    border: 1.5px solid var(--panel-muted);
+    border: 1.5px solid var(--app-muted);
     border-radius: 50%;
   }
 
   /* A filled ring with a gap and a centre, as macOS draws a chosen radio. */
   .mode[aria-pressed='true'] .dot {
-    border-color: var(--accent);
-    background: var(--accent);
-    box-shadow: inset 0 0 0 3px var(--bg-dark);
+    border-color: var(--app-blue);
+    background: var(--app-blue);
+    box-shadow: inset 0 0 0 1.5px var(--app-bg);
   }
 
   .mode:not([aria-pressed='true']):hover .dot {
-    border-color: #fff;
+    border-color: var(--app-ink);
   }
 
   .mode-summary {
     font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
-    color: var(--panel-muted);
+    color: var(--app-muted);
   }
 
   .mode-actions {
@@ -237,19 +238,31 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.6rem;
+    margin-top: 0.95rem;
     font-size: 0.8125rem;
-    color: var(--panel-muted);
+    color: var(--app-muted);
   }
 
-  /* Bright, because it is open, as the app draws it. */
+  /* Dark, because it is open, as the app draws it. */
   .advanced {
-    color: #fff;
+    color: var(--app-ink);
   }
 
   .panel-buttons {
     display: flex;
     gap: 0.75rem;
+  }
+
+  /* Centred on the x-height, and as thin as the words. */
+  .mode-actions svg {
+    width: 0.8em;
+    height: 0.8em;
+    stroke-width: 1.05;
+    vertical-align: -0.08em;
+  }
+
+  .add svg {
+    margin-right: 0.2rem;
   }
 
   .panel-buttons svg {
@@ -262,14 +275,13 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
   .settings {
     margin-top: 1rem;
     padding: 1.1rem 1.1rem 1.2rem;
-    border-radius: 9px;
-    background: rgb(255 255 255 / 0.06);
+    border-radius: 10px;
+    background: var(--app-well);
   }
 
   .hint {
-    color: var(--panel-muted);
+    color: var(--app-muted);
   }
-
 
   .setting {
     margin-top: 1.4rem;
@@ -294,7 +306,7 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
   .value b {
     display: block;
     font-variant-numeric: tabular-nums;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   /* dBm means nothing to most people, so the row says what it is measuring. */
@@ -303,7 +315,7 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     margin-top: 0.1rem;
     font-size: 0.75rem;
     line-height: 1.2;
-    color: var(--panel-muted);
+    color: var(--app-muted);
   }
 
   /* Sliders ---------------------------------------------------------------- */
@@ -313,8 +325,8 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     appearance: none;
     display: block;
     width: 100%;
-    height: 20px;
-    margin: 0.55rem 0 0.35rem;
+    height: 24px;
+    margin: 0.4rem 0 0.2rem;
     background: none;
     cursor: grab;
   }
@@ -323,53 +335,54 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     cursor: grabbing;
   }
 
-  /* WebKit draws no progress part, so the fill is a hard-stop gradient driven by --pos.
+  /* The knob is macOS 26's: an upright white pill on a thin rail.
+     WebKit draws no progress part, so the fill is a hard-stop gradient driven by --pos.
      Firefox has ::-moz-range-progress and gets it for free below. */
   .slider::-webkit-slider-runnable-track {
-    height: 4px;
+    height: 5px;
     border-radius: var(--radius-pill);
     background: linear-gradient(
       to right,
-      var(--accent) 0 var(--pos),
-      var(--rail) var(--pos) 100%
+      var(--app-blue) 0 var(--pos),
+      var(--app-rail) var(--pos) 100%
     );
   }
 
   .slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 16px;
-    height: 16px;
-    margin-top: -6px;
+    width: 13px;
+    height: 23px;
+    margin-top: -9px;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
     background: #fff;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 4px rgb(0 0 0 / 0.2);
   }
 
   .slider::-moz-range-track {
-    height: 4px;
+    height: 5px;
     border-radius: var(--radius-pill);
-    background: var(--rail);
+    background: var(--app-rail);
   }
 
   .slider::-moz-range-progress {
-    height: 4px;
+    height: 5px;
     border-radius: var(--radius-pill);
-    background: var(--accent);
+    background: var(--app-blue);
   }
 
   .slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
+    width: 13px;
+    height: 23px;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
     background: #fff;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 4px rgb(0 0 0 / 0.2);
   }
 
   .slider:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--app-blue);
     outline-offset: 4px;
     border-radius: var(--radius-pill);
   }
@@ -379,7 +392,7 @@ const pct = (stop: number, of: number) => `${(stop / of) * 100}%`;
     justify-content: space-between;
     gap: 1rem;
     font-size: 0.8125rem;
-    color: var(--panel-muted);
+    color: var(--app-muted);
   }
 
   @media (prefers-reduced-motion: no-preference) {

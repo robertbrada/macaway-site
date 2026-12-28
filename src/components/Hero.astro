@@ -3,10 +3,10 @@ import Icon from './Icon.astro';
 import Shield from './Shield.astro';
 import DownloadButton from './DownloadButton.astro';
 import { APP_VERSION, TRIAL_DAYS } from '../lib/pricing';
-import { ICON_BOX, shieldOff } from '../icons/paths';
-// The menu as a drawing, so its parts can move. Exported from the design file, with the parts
-// that change tagged by class (m-track, m-knob, m-shield, m-title, m-row, m-signal) and the
-// coordinates rounded to one decimal.
+// The app's menu in light mode, as a drawing, so its parts can move. Drawn at the app's own size,
+// one unit to a point, with the text turned into outlines. The parts that change are tagged by
+// class: m-track, m-knob, m-shield, m-title, m-row, m-signal, and m-off for the two that show
+// only while MacAway is off.
 import menuDrawing from '../assets/hero-menu.svg?raw';
 
 const devices = [
@@ -19,35 +19,18 @@ const devices = [
 // How wide the menu shows on a desktop.
 const MENU_WIDTH = 362;
 
-// What the menu shows while MacAway is off, laid over the "on" drawing and hidden until the
-// script below turns the page to "off". The shield is the app's own off shape, put where the
-// green one is: both fill the same 536 x 603 box inside the icon's 774 box, and the green one
-// sits at (59.6, 53.4), 49.4 wide. "Off" is the app's word for it, in the Mac's own font at
-// the size that draws "Protected" as wide as the drawing does.
-const iconScale = 49.4 / 536.24;
-const offParts = `
-  <svg class="m-off" x="${59.6 - 118.88 * iconScale}" y="${53.4 - 85.54 * iconScale}"
-    width="${ICON_BOX * iconScale}" height="${ICON_BOX * iconScale}"
-    viewBox="0 0 ${ICON_BOX} ${ICON_BOX}" fill="#A7A6A7">
-    ${shieldOff.map((d) => `<path d="${d}" fill-rule="evenodd" clip-rule="evenodd"/>`).join('')}
-  </svg>
-  <text class="m-off" x="151.4" y="81.1" fill="white" font-size="39" font-weight="600"
-    font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif">Off</text>`;
-
 const menuAlt =
   'The MacAway menu, open under its shield in the menu bar, listing the devices it is watching, how close each one is, and the two modes, Normal and Strict.';
 
-const menuSvg = menuDrawing
-  .replace('<svg ', `<svg class="menu" role="img" aria-label="${menuAlt}" `)
-  .replace('</svg>', `${offParts}</svg>`);
+const menuSvg = menuDrawing.replace('<svg ', `<svg class="menu" role="img" aria-label="${menuAlt}" `);
 ---
 
 <section class="hero">
   <div class="wrap grid">
     <div class="copy">
-      <h1>Walk away<br /> Your Mac <span class="drawn">locks</span></h1>
+      <h1>Forgot to <span class="drawn">lock</span><br /> your Mac?</h1>
       <p class="kicker">
-        A small menu bar app that locks and unlocks your Mac for you.
+        MacAway locks it for you when you walk away.
       </p>
 
       <div class="cta">
@@ -92,7 +75,7 @@ const menuSvg = menuDrawing
     </div>
 
     <div class="shot" style={`--menu-width: ${MENU_WIDTH}px`}>
-      <div class="desktop">
+      <div class="desktop mac-screen">
         <div class="menubar" aria-hidden="true">
           <span class="status-item">
             <span class="bar-on"><Shield shape="guarding" size={22} /></span>
@@ -326,21 +309,12 @@ const menuSvg = menuDrawing
   }
 
   /* The top right corner of a Mac screen, so the menu reads as hanging from its icon in the
-     menu bar. The wallpaper is the page's own tints, so the menu stays the darkest thing. */
+     menu bar. */
   .desktop {
     /* The gap at the menu's sides and bottom. The bar sits closer: the menu hangs from it. */
     --inset: 1.5rem;
     width: min(calc(var(--menu-width) + 2 * var(--inset)), 100%);
     padding: 0 var(--inset) var(--inset);
-    border-radius: var(--radius-lg);
-    /* Soft patches of colour that blur into each other, like a Mac wallpaper: a green glow
-       under the shield, cool in one corner and mint in the other. */
-    background:
-      radial-gradient(60% 45% at 58% 0%, color-mix(in srgb, var(--green) 11%, transparent), transparent 70%),
-      radial-gradient(70% 55% at 0% 100%, color-mix(in srgb, var(--bg-hero), var(--ink) 4%), transparent 70%),
-      radial-gradient(65% 50% at 100% 90%, color-mix(in srgb, var(--bg-soft), var(--green-deep) 5%), transparent 70%),
-      var(--bg-grey);
-    box-shadow: inset 0 0 0 1px rgb(11 26 18 / 0.08);
   }
 
   /* A drop shadow rather than a box shadow, so it follows the menu's rounded corners. */
@@ -414,12 +388,12 @@ const menuSvg = menuDrawing
   }
 
   .shot[data-play]:not([data-stage~='on']) :global(.m-track) {
-    fill: #39393d;
+    fill: #dbdbdb;
   }
 
   /* To the other end of the track: the knob's gap on the right, mirrored on the left. */
   .shot[data-play]:not([data-stage~='on']) :global(.m-knob) {
-    transform: translateX(-37.5px);
+    transform: translateX(-14px);
   }
 
   .shot[data-play]:not([data-stage~='on']) :global(.m-row) {
@@ -427,7 +401,7 @@ const menuSvg = menuDrawing
   }
 
   .shot[data-play]:not([data-stage~='on']) :global(.m-signal) {
-    fill: #5e5e5e;
+    fill: #b3b3b3;
   }
 
   /* First the switch, then the shields and the title as it lands, then the devices wake. */
@@ -448,7 +422,7 @@ const menuSvg = menuDrawing
 
   /* The two words do not cross-fade, or for a moment they read as one: "Off" goes, then
      "Protected" comes. The shields can cross-fade, as they share one outline. */
-  .shot[data-stage~='on'] :global(text.m-off) {
+  .shot[data-stage~='on'] :global(.m-off-word) {
     transition: opacity 0.12s ease 0.15s;
   }
 
@@ -477,7 +451,7 @@ const menuSvg = menuDrawing
     margin-inline: calc(-1 * var(--inset));
     padding-inline: 0.85rem;
     color: var(--ink);
-    font: 500 0.9375rem/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font: 500 0.9375rem/1 var(--app-font);
   }
 
   /* The highlight macOS draws behind an open menu bar item. */
@@ -513,6 +487,13 @@ const menuSvg = menuDrawing
 
   .wifi {
     width: 17px;
+  }
+
+  /* On a phone the battery all but touched the shield's highlight. */
+  @media (max-width: 480px) {
+    .battery {
+      display: none;
+    }
   }
 
   /* Equal columns: the headline is short, and a wider copy column only left a gap before the

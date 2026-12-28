@@ -21,7 +21,7 @@ The page is read by people whose first language is not English. Write for them.
 - **One idea per sentence.** Two short sentences beat one with a semicolon.
 - **No em-dash pile-ups, no "simply", no "seamlessly", no "powerful".**
 
-Headings that are currently right, as a reference for tone: *Walk away / Your Mac locks*
+Headings that are currently right, as a reference for tone: *Forgot to lock your Mac?*
 · *How it works* · *Unlock when you come back* · *Choose how it locks* · *What the icon means* ·
 *Nothing leaves your Mac*.
 
@@ -56,6 +56,13 @@ most in the FAQ, the privacy rows and `/privacy`.
   How it works look overloaded, and on Unlock's white band it read as part of unlocking.
 - **No uniform card grids.** Four identical rounded boxes each with a tinted icon square
   reads as filler. Hairline-divided rows in a two-column block read as considered.
+- **The app is shown in light mode, in all three pictures of it:** the hero's menu, the settings
+  panel and the gear menu (2026-12-28). The dark ones were the heaviest thing on the page and did
+  not match the banner. They use the Mac's own font, macOS's blue and the `--app-*` colours in
+  `tokens.css`, which are for these pictures only. The shield and the signal icons are the
+  exception: they use the site's `--green`, because Apple's green, which the app shows, looked
+  dull beside the logo. The hero's menu and the gear menu sit on `.mac-screen`, a slice of
+  wallpaper in `base.css`, or a white menu is lost on a white band.
 - **Controls copied from the app should look like the app's.** The mode switch is
   content-width and centred with a 7-9px corner, not a full-width pill.
 - A section that needs only a small label gets one `h2.eyebrow` rather than an eyebrow
@@ -63,7 +70,7 @@ most in the FAQ, the privacy rows and `/privacy`.
 - Let a section's picture, heading and one subtitle do the work before adding anything
   else.
 - Simple, predictable colour: a white band, a green-tinted band, a neutral grey band for
-  the section the dark settings panel sits on, ink for text, one green that means
+  the section the settings panel sits on, ink for text, one green that means
   "MacAway is doing its job", and amber only where the app itself uses amber: *Locking soon*.
   Modes have no colour of their own, because since 1.1.0 the app gives them none.
   Everything lives in `src/styles/tokens.css`; do not invent colours
@@ -82,19 +89,20 @@ most in the FAQ, the privacy rows and `/privacy`.
   party — the privacy page says so, so keep it true. It is under ITF's Free Font
   Licence, which forbids modification **including subsetting and format conversion**, so
   never "optimise" the woff2; ship it exactly as downloaded. See
-  `public/fonts/satoshi-NOTICE.txt`. One exception: the clock in the hero's drawn menu bar
-  uses the visitor's system font, which on a Mac is the real menu bar's. Nothing is loaded.
+  `public/fonts/satoshi-NOTICE.txt`. One exception: the pictures
+  of the app and the hero's menu bar clock use the visitor's system font (`--app-font`), which on
+  a Mac is the app's own. Nothing is loaded.
 - **The hero menu hangs from a drawn slice of a Mac screen** (`Hero.astro`): a clear
   menu bar as macOS 26 draws it, with the shield centred over the menu, in the page's own
   tints. The menu itself can lag the app, numbers and all; the menu bar is what says "menu bar
   app".
 - **The hero menu is a drawing, and it plays the app's first minute once.** The page around it
   sits still, so the picture moves to be looked at: the screen comes up, the menu opens from
-  its icon showing "Off", then MacAway turns on. `src/assets/hero-menu.svg` is the design
-  file's export, inlined, with the parts that move tagged by class (`m-track`, `m-knob`,
-  `m-shield`, `m-title`, `m-row`, `m-signal`). Re-export it, tag those again and round the
-  coordinates to one decimal when the menu changes. `Hero.astro` lays the "off" parts over it
-  (the app's off shield and the word "Off"). An inline script sets `data-play` before the first
+  its icon showing "Off", then MacAway turns on. `src/assets/hero-menu.svg` is inlined.
+  It was drawn over a render of the app's `MenuContentView` in light mode, one unit to a point,
+  with the text as outlines, and without the Caffeine row. The parts that move are tagged by
+  class (`m-track`, `m-knob`, `m-shield`, `m-title`, `m-row`, `m-signal`), and `m-off` tags the off
+  shield and the word "Off". Keep those tags when the menu changes. An inline script sets `data-play` before the first
   paint, and once the picture is in view adds `shown`, `open` and `on` to `data-stage`; the
   CSS hangs off those. Without the script, or with reduced motion, the picture is simply there,
   on.
@@ -120,12 +128,10 @@ most in the FAQ, the privacy rows and `/privacy`.
   menu changes. Redraw it at 1200x630 and raise the `?v=` in `Base.astro`, or X, Slack and
   Reddit keep showing the old one. The menu is `MenuContentView` from the app's repo, rendered in
   light mode with one device and cut off under the modes, because the whole dark menu was too
-  heavy at the size LinkedIn shows it. Two things are drawn over it: the blue switch, which
-  renders grey outside the running app, and the dark lock in the shield, which the app shows
-  white in light mode. No price, trial or version in it: it still said $14 after the price went
-  up on 2026-12-12. Its headline, "Forgot to lock your Mac?", is its own, not the hero's: the
-  link's title under the picture already says what the hero says (2026-12-28). The green line
-  goes under "lock", never under "unlocked".
+  heavy at the size LinkedIn shows it. Three things differ from the render: the blue switch, which
+  renders grey outside the running app, the dark lock in the shield, which the app shows white in
+  light mode, and the site's green in place of Apple's. No price, trial or version in it: it still said $14 after the price went
+  up on 2026-12-12. Its headline and the line under it are the hero's, so change both together.
 
 ## Claims about the app
 
@@ -192,8 +198,11 @@ It needs `public/26b346568e77d21fafcb7360c5ea3dbf.txt`, so keep that file.
 Decided on 2026-12-23, after another agent's SEO proposal:
 
 - The title and the meta description carry the words people search for: *lock your Mac
-  automatically when you walk away*, and the four devices. The H1 stays as it is. A keyword line
-  under it was proposed and turned down, because it was jargon and broke the hero.
+  automatically when you walk away*, and the four devices. A keyword line
+  under the H1 was proposed and turned down, because it was jargon and broke the hero.
+- The H1 names the problem, "Forgot to lock your Mac?", and the line under it answers it. It
+  replaced "Walk away / Your Mac locks" on 2026-12-28, because the title already says that. The
+  green line goes under "lock", never under a word like "unlocked": green means safe.
 - **No FAQPage schema.** Google stopped showing FAQ results in Search on 7 May 2026 (its own
   changelog), so it would change nothing and be a second copy of the questions.
   The SoftwareApplication schema stays built from `pricing.ts`. Google shows it as a result with

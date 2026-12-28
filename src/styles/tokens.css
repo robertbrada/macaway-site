@@ -4,7 +4,7 @@
      further down. */
   --bg: #ffffff;
   --bg-soft: #f2f8f4;
-  /* Neutral, for the band the dark settings panel sits on: the green tint fought it. */
+  /* Neutral, for the band the settings panel sits on, so the white panel stands out. */
   --bg-grey: #f4f5f7;
   /* The top of the hero. Cool and neutral, so the green button stands out against it. */
   --bg-hero: #e9eef5;
@@ -32,8 +32,24 @@
   --gutter: 20px;
 
   --shadow-lg: 0 2px 4px rgb(11 26 18 / 0.04), 0 30px 60px -28px rgb(11 26 18 / 0.25);
-  /* Neutral grey, for the hero screenshot. A filter, because the menu's corners are cut. */
-  --shadow-shot: drop-shadow(0 2px 4px rgb(0 0 0 / 0.08)) drop-shadow(0 24px 40px rgb(0 0 0 / 0.18));
+  /* Neutral grey, for the hero's menu. Light, because the menu is white. A filter, because the
+     menu's corners are cut. */
+  --shadow-shot: drop-shadow(0 1px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 14px 24px rgb(0 0 0 / 0.12));
+
+  /* The app in light mode, for the pictures of its menu and nothing else: macOS's own font, its
+     blue for a control that is on, and its greys. The muted grey is a step darker than the
+     app's, so small text stays readable on a web page. */
+  --app-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --app-bg: #ffffff;
+  --app-ink: #272727;
+  --app-muted: #6b6b6b;
+  --app-faint: #bdbdbd;
+  --app-line: #e6e6e6;
+  --app-well: #f2f2f2;
+  --app-rail: #d6d6d6;
+  --app-blue: #007aff;
+  /* An open menu: a hairline round it, then a soft shadow. */
+  --app-shadow: 0 0 0 0.5px rgb(11 26 18 / 0.16), 0 1px 3px rgb(11 26 18 / 0.07), 0 14px 30px -6px rgb(11 26 18 / 0.16);
 
   color-scheme: light;
 }

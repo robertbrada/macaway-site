@@ -47,7 +47,11 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 
 - Share image redrawn, `?v=4`: the app's real 1.5.0 menu in light mode, and the headline "Forgot
   to lock your Mac?". The old one was too heavy on LinkedIn. The price, trial and version are out
-  of it, so it no longer goes stale with them.
+  of it, so it no longer goes stale with them (`a182c1c`).
+- Share image again, `?v=5`: the shield and the signal icon now use the site's green, not Apple's.
+- The home page's H1 and the line under it now use the share image's words: "Forgot to lock your
+  Mac?" and "MacAway locks it for you when you walk away." The title and the description, which
+  carry the search words, are unchanged.
 
 ### 2026-12-23
 - Robert submitted the sitemap in Search Console, requested indexing for `/` and
