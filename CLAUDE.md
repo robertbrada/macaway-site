@@ -116,10 +116,16 @@ most in the FAQ, the privacy rows and `/privacy`.
   height of the first line, not on the line box. A fixed-pixel icon next to a heading
   that scales needs a different nudge at every breakpoint, which is how it ends up
   looking off.
-- **`public/og.png`, the shared banner, is a picture with the price, the headline and the hero
-  menu in it,** so it goes stale when any of them changes. It still said $14 when the price
-  went up on 2026-12-12. Redraw it at 1200x630 and raise the `?v=` in `Base.astro`, or X, Slack and
-  Reddit keep showing the old one.
+- **`public/og.png`, the shared banner, shows the app's real menu,** so it goes stale when the
+  menu changes. Redraw it at 1200x630 and raise the `?v=` in `Base.astro`, or X, Slack and
+  Reddit keep showing the old one. The menu is `MenuContentView` from the app's repo, rendered in
+  light mode with one device and cut off under the modes, because the whole dark menu was too
+  heavy at the size LinkedIn shows it. Two things are drawn over it: the blue switch, which
+  renders grey outside the running app, and the dark lock in the shield, which the app shows
+  white in light mode. No price, trial or version in it: it still said $14 after the price went
+  up on 2026-12-12. Its headline, "Forgot to lock your Mac?", is its own, not the hero's: the
+  link's title under the picture already says what the hero says (2026-12-28). The green line
+  goes under "lock", never under "unlocked".
 
 ## Claims about the app
 

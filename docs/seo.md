@@ -43,6 +43,12 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 
 ## Log
 
+### 2026-12-28
+
+- Share image redrawn, `?v=4`: the app's real 1.5.0 menu in light mode, and the headline "Forgot
+  to lock your Mac?". The old one was too heavy on LinkedIn. The price, trial and version are out
+  of it, so it no longer goes stale with them.
+
 ### 2026-12-23
 - Robert submitted the sitemap in Search Console, requested indexing for `/` and
   `/how-to-lock-your-mac/`, and set up Bing Webmaster Tools with the sitemap.
