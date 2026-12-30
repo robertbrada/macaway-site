@@ -1,8 +1,9 @@
 # MacAway site — house rules
 
 The site that sells MacAway, a menu bar app that locks your Mac when you walk away from it.
-Astro with no client framework — six pages, `/`, `/how-to-lock-your-mac`, `/privacy`, `/terms`, `/thanks` and `/lost-key` — plus
-`worker/`, the Cloudflare Worker that takes the money and issues the licence keys.
+Astro with no client framework — nine pages, `/`, `/how-to-lock-your-mac`,
+`/guides/automatically-lock-your-mac-when-you-walk-away`, `/lock-mac-with-airtag`,
+`/alternatives/near-lock`, `/privacy`, `/terms`, `/thanks` and `/lost-key` — plus `worker/`, the Cloudflare Worker that takes the money and issues the licence keys.
 
 ## Wording
 
@@ -65,6 +66,9 @@ most in the FAQ, the privacy rows and `/privacy`.
   wallpaper in `base.css`, or a white menu is lost on a white band.
 - **Controls copied from the app should look like the app's.** The mode switch is
   content-width and centred with a 7-9px corner, not a full-width pill.
+- **The questions on the home page answer only what the page has not said.** There were thirteen,
+  and five of them repeated the price panel, the promises or the obvious (2026-12-30). Before adding
+  one, look for the answer further up.
 - A section that needs only a small label gets one `h2.eyebrow` rather than an eyebrow
   plus a headline that repeats it. Keeping it an `h2` keeps the document outline.
 - Let a section's picture, heading and one subtitle do the work before adding anything
@@ -96,6 +100,8 @@ most in the FAQ, the privacy rows and `/privacy`.
   menu bar as macOS 26 draws it, with the shield centred over the menu, in the page's own
   tints. The menu itself can lag the app, numbers and all; the menu bar is what says "menu bar
   app".
+- **`MenuPicture.astro` is that screen and menu,** shared by the hero and the pages people find
+  through a search. Only the hero plays it.
 - **The hero menu is a drawing, and it plays the app's first minute once.** The page around it
   sits still, so the picture moves to be looked at: the screen comes up, the menu opens from
   its icon showing "Off", then MacAway turns on. `src/assets/hero-menu.svg` is inlined.
@@ -143,7 +149,8 @@ Verified against 1.1.0 on 2026-11-10, and worth re-checking before you lean on a
 
 - **AirPods and an AirTag can be followed like a phone.** The app offers any Apple device macOS
   can name (`CentralController.noteCandidate`), and both answer `readRSSI` (V19 in the app's
-  `docs/hardware-findings.md`). The owner followed both and they locked on 2026-12-23. MacAway
+  `docs/hardware-findings.md`). The owner followed both and they locked on 2026-12-23. An AirTag unlocked the Mac on
+  2026-12-30. MacAway
   connects to each device it follows to read its signal, so never write that it "only listens".
 - The app contacts one thing: its own update feed at `macaway.app/appcast.xml`, through
   Sparkle. Nothing else — no analytics, and the licence is checked on the Mac. Any claim that
@@ -207,10 +214,15 @@ Decided on 2026-12-23, after another agent's SEO proposal:
   changelog), so it would change nothing and be a second copy of the questions.
   The SoftwareApplication schema stays built from `pricing.ts`. Google shows it as a result with
   a price only once there are reviews, so leave out `aggregateRating` until real ones exist.
-- **Competitors are never named on the home page.** A page that compares MacAway with another app
-  may come later. Every fact about the other app needs a source and a date. EU rules allow
-  comparative advertising only when it is objective and can be checked. ProximityLock, the
-  closest match, belongs in any such comparison.
+- **Competitors are never named on the home page.** The one exception is the footer's *Near Lock
+  alternative* link, to the page that compares the two (2026-12-30). Every fact about the other
+  app needs a source and a date. EU rules allow comparative advertising only when it is objective
+  and can be checked. A page that compares apps on sale today must
+  include ProximityLock, the closest match.
+- **The Near Lock page compares Near Lock and MacAway, and names no other app.** A section on other
+  apps was written twice and taken out (2026-12-30). As a list of what they offer, it sold them. As
+  *Why MacAway and not another app*, it sounded pushy. Say what MacAway does, and let the reader
+  compare.
 - Turned down: separate pages for coworking and for offices. They repeat *Where it helps*, and
   Google rates pages written for each variant of a search badly. A footer full of links went
   for the same reason.
@@ -229,7 +241,7 @@ runs only for paths with no file behind them.
   field out, because Stripe refuses both on one checkout. Checked in the sandbox on 2026-12-12:
   30% took $19.00 to $13.30, and with the end date past, $19.00 and the code field came back.
 - **The price includes tax** (`tax_behavior: inclusive`, D-047 and D-063 in the app's
-  `docs/decisions.md`), and the page says so under the price and in the questions. Other apps
+  `docs/decisions.md`), and the page says so under the price and in the buying steps. Other apps
   add tax at checkout, so this matters to buyers. Say "no tax is added", never "nothing is
   added": Stripe offers the buyer's own currency at its rate plus 4% (CZK 285.52 against $11.99,
   seen on the live checkout on 2026-12-22). A new price must stay inclusive.

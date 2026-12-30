@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-import { CONTACT_EMAIL } from '../lib/links';
+import { AIRTAG_PAGE, AUTO_LOCK_GUIDE, CONTACT_EMAIL, NEAR_LOCK_PAGE } from '../lib/links';
 import {
   CHRISTMAS,
   CHRISTMAS_PRICE,
@@ -13,7 +13,7 @@ import {
 // Built from pricing.ts so the price here cannot drift from the price on the page.
 const body = `# MacAway
 
-MacAway locks your Mac when you walk away from it. It follows an iPhone, Apple Watch, AirPods
+MacAway is a proximity lock for the Mac: it locks your Mac when you walk away from it. It follows an iPhone, Apple Watch, AirPods
 or AirTag you already carry, over Bluetooth, and locks the screen when that device moves out of
 range or stops answering.
 
@@ -54,7 +54,10 @@ asks where the Mac is.
 ## Links
 
 - Home: https://macaway.app
-- How to lock your Mac, by hand or when you walk away: https://macaway.app/how-to-lock-your-mac
+- How to lock your Mac by hand or with a timer: https://macaway.app/how-to-lock-your-mac/
+- How to lock your Mac automatically when you walk away: https://macaway.app/${AUTO_LOCK_GUIDE}
+- Lock your Mac with an AirTag: https://macaway.app/${AIRTAG_PAGE}
+- MacAway and Near Lock compared: https://macaway.app/${NEAR_LOCK_PAGE}
 - Privacy: https://macaway.app/privacy
 - Terms: https://macaway.app/terms
 - Lost licence key: https://macaway.app/lost-key${DOWNLOAD_URL ? `\n- Download: ${DOWNLOAD_URL}` : ''}

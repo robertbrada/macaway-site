@@ -1,0 +1,194 @@
+---
+// The pages people land on from a search: one question each, answered in plain text. The styles
+// are global because the text comes in through the slot, and `.guide` keeps them on these pages.
+import Base from './Base.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import MenuPicture from '../components/MenuPicture.astro';
+import { link } from '../lib/links';
+import { TRIAL_DAYS } from '../lib/pricing';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  /** When the facts were last read at their source, shown under the introduction. */
+  checked?: string;
+  /**
+   * For a page that is about MacAway rather than about macOS: shows the app's menu and a Download
+   * button beside the introduction. The name is how that button's clicks are counted.
+   */
+  downloadPlace?: 'near-lock-top' | 'airtag-top';
+}
+
+const { title, description, heading, checked, downloadPlace } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article class="guide">
+    <div class="wrap">
+      <header class:list={['guide-head', { 'with-picture': downloadPlace }]}>
+        <div>
+          <h1>{heading}</h1>
+          <p class="lede"><slot name="lede" /></p>
+          {
+            downloadPlace && (
+              <div class="cta">
+                <DownloadButton place={downloadPlace} />
+                <p class="cta-note">{TRIAL_DAYS} days free. No card needed</p>
+              </div>
+            )
+          }
+          <p class="byline">
+            By <a href={link('#maker')}>Robert</a>, who makes MacAway.{checked && ` Checked ${checked}.`}
+          </p>
+        </div>
+        {downloadPlace && <MenuPicture width={300} />}
+      </header>
+
+      <slot />
+
+      <p class="back"><a class="text-link" href={link('')}>&larr; Back to MacAway</a></p>
+    </div>
+  </article>
+</Base>
+
+<style is:global>
+  .guide {
+    padding-block: clamp(6rem, 10vw, 8rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .guide > .wrap > * {
+    max-width: 44rem;
+  }
+
+  .guide-head {
+    padding-bottom: 2.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The picture fills the space beside the text. Below this width it goes under it. */
+  .guide-head.with-picture {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .guide > .wrap > .guide-head.with-picture {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3.5rem;
+      align-items: center;
+      max-width: none;
+    }
+  }
+
+  .guide h1 {
+    font-size: clamp(2.5rem, 7vw, 3.75rem);
+  }
+
+  .guide .byline {
+    margin: 1.5rem 0 0;
+    font-size: 0.875rem;
+  }
+
+  .guide .byline a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  .guide .cta-note {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  .guide section {
+    margin-top: 3rem;
+  }
+
+  .guide h2 {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    margin-bottom: 1rem;
+  }
+
+  .guide h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .guide p {
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+
+  .guide .lede {
+    margin-bottom: 0;
+  }
+
+  .guide ul,
+  .guide ol {
+    margin: 0 0 1rem;
+    padding-left: 1.6rem;
+    display: grid;
+    gap: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .guide ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .guide ul li {
+    padding-left: 1.6rem;
+    position: relative;
+  }
+
+  .guide ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-deep);
+  }
+
+  .guide ol li::marker {
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  .guide strong {
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .guide code {
+    display: inline-block;
+    margin-top: 0.35rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: var(--bg-grey);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    user-select: all;
+    /* A small phone has no room for the whole command on one line. */
+    overflow-wrap: anywhere;
+  }
+
+  .guide .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .guide .back {
+    margin: 3.5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

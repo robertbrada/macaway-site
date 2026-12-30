@@ -27,28 +27,81 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
      alternative to Near Lock, BLEUnlock and Unlock.
    - MacUpdate: submitted on 2026-12-23, waiting for approval.
    - Product Hunt when there is time.
-2. **In a week or two:** look at the Pages report in Search Console and in Bing Webmaster Tools.
+2. **After the new pages go live:** in Search Console, request indexing for
+   `/guides/automatically-lock-your-mac-when-you-walk-away/`, `/lock-mac-with-airtag/`,
+   `/alternatives/near-lock/` and `/how-to-lock-your-mac/`, which changed.
+3. **Try MacAway on macOS 27,** locking and unlocking. The app's repo has no record of a test on it,
+   and BLEUnlock's users report that its unlocking broke there (ts1/BLEUnlock issue 193). MacAway
+   types the password the same way.
+4. **In a week or two:** look at the Pages report in Search Console and in Bing Webmaster Tools.
    Note here which pages are indexed.
 
 ## Backlog
 
-1. **A page for an AirTag on your keys.** Since 2026-12-23 it is tested: the owner followed an
-   AirTag and AirPods and both locked the Mac. Nobody else sells this angle clearly.
-2. **A comparison page,** once Search Console shows which competitor names people search for.
-   Every fact about the other app needs a source and a date, and ProximityLock must be in it.
-3. **A changelog page.** It shows the app is maintained. The appcast only holds the last three
+1. **Aim the walk-away guide at Apple Watch.** Google suggests "lock mac when apple watch leaves" and
+   "apple watch lock mac when away" (2026-12-30). Wait until Robert has followed only the Watch for a
+   day: the app's `docs/next.md` expects false locks from it.
+2. **A changelog page.** It shows the app is maintained. The appcast only holds the last three
    releases, so the history comes from the app repo.
-4. The lost-key page's description is 41 characters. It is a utility page, so this matters
+3. The lost-key page's description is 41 characters. It is a utility page, so this matters
    little.
 
 ## Log
+
+### 2026-12-30
+
+- Search Console, last 28 days, from Robert: 3 clicks, 53 impressions, average position 36.5, 4
+  pages indexed. The top query is the brand. No general query brings anyone yet.
+- New page `/alternatives/near-lock/`. The brief called Near Lock discontinued. Its maker never
+  said so, so the page says only what can be checked. Read on 2026-12-30:
+  - App Store record (id 886882252): version 5.1, released 2018-12-12, still listed.
+  - https://nearlock.me/problems.php: "major issues connecting in the background" on macOS
+    Catalina, and a new version promised "until the end of October". No year is given.
+  - https://nearlock.me/downloads/nearlock.dmg: HTTP 402, "billing account for the owning project
+    is disabled".
+  - AlternativeTo marks it "Discontinued". That is a third party's word, so it is not used.
+  - Its features: https://nearlock.me/features.php and the App Store description.
+- **Goes stale:** if Near Lock's download works again, that page is wrong. Check it when the page is
+  next touched.
+- New page `/guides/automatically-lock-your-mac-when-you-walk-away/`. It also answers "Dynamic Lock
+  for Mac". `/how-to-lock-your-mac/` answered the same question, so its walk-away part moved here
+  and its title and description now cover only locking by hand or with a timer.
+- New page `/lock-mac-with-airtag/`. Robert tested locking with an AirTag on 2026-12-23 and
+  unlocking with one on 2026-12-30.
+- Home page: two questions now link to the walk-away guide and the AirTag page. The footer has a row
+  for the four guides, with the only mention of Near Lock on the home page. A question about Near
+  Lock was written and taken out: most visitors have never heard of it, and it stood above "Is
+  MacAway safe?". Sitemap and llms.txt updated.
+- The words "proximity lock", which people search for, are on the home page (first question), in
+  the walk-away guide, on the Near Lock page and in llms.txt, once each and in lower case. They are
+  not under the H1: a keyword line there was turned down on 2026-12-23. ProximityLock, the app, is not
+  named on the site.
+- An independent review found three claims to correct, now fixed: "on macOS 27" became "in Apple's
+  guide for macOS 27", because nobody checked the steps on a Mac that runs it; the Near Lock table
+  now lists its Apple Watch app; and its download "gave an error when I tried it" instead of "no
+  longer works".
+- A section on ProximityLock, Unlock and BLEUnlock was written for the Near Lock page and taken out by
+  Robert. Read on 2026-12-30, for any later comparison: ProximityLock is $14.99 plus tax, needs
+  macOS 14 and follows one device at a time (its changelog, 1.18.1). Unlock is $14.99 in the US,
+  where Apple adds sales tax (https://developer.apple.com/help/glossary/price), and 9.99 EUR in
+  Germany with tax included.
+- Questions cut on the home page, from thirteen to eight. Out: a flat battery, the closed lid, the end
+  of the trial, tax, and several Macs. The rest are shorter. The Near Lock and AirTag pages have no
+  question list any more, because it repeated the page.
+- Also from the review: the Near Lock page's title follows what people type (Google suggests "near
+  lock mac" and "near lock mac download"). The Near Lock and AirTag pages open with the app's menu
+  and a Download button, counted as `near-lock-top` and `airtag-top`, and the walk-away guide shows
+  the menu too. Every guide says that Robert makes MacAway.
+- `SoftwareApplication` moved to `src/lib/schema.ts` and is on the Near Lock page too. `FAQPage` was
+  asked for and left out, for the reason in `CLAUDE.md`.
 
 ### 2026-12-28
 
 - Share image redrawn, `?v=4`: the app's real 1.5.0 menu in light mode, and the headline "Forgot
   to lock your Mac?". The old one was too heavy on LinkedIn. The price, trial and version are out
   of it, so it no longer goes stale with them (`a182c1c`).
-- Share image again, `?v=5`: the shield and the signal icon now use the site's green, not Apple's.
+- Share image again, `?v=5`: the shield and the signal icon now use the site's green, not Apple's
+  (`c87c7f0`). Robert updated the picture on LinkedIn the same day.
 - The home page's H1 and the line under it now use the share image's words: "Forgot to lock your
   Mac?" and "MacAway locks it for you when you walk away." The title and the description, which
   carry the search words, are unchanged.
@@ -101,4 +154,3 @@ python3 -I ~/.claude/skills/seo/scripts/check_page.py https://macaway.app/ --all
 ### 2026-10-04
 
 - Site opened to search engines, except `/thanks`, which shows a buyer's licence key
-  (`b0a2d48`). `llms.txt` added (`63542be`).

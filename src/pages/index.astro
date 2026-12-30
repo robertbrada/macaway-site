@@ -9,18 +9,23 @@ import Shield from '../components/Shield.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import portrait from '../assets/author.webp';
-import { link, MAKER_LINKEDIN, MAKER_PORTFOLIO } from '../lib/links';
 import {
-  APP_VERSION,
+  AIRTAG_PAGE,
+  AUTO_LOCK_GUIDE,
+  link,
+  MAKER_LINKEDIN,
+  MAKER_PORTFOLIO,
+} from '../lib/links';
+import {
   BUY_PATH,
   CHECKOUT_OPEN,
   CHRISTMAS,
   CHRISTMAS_PRICE,
   PRICE,
-  PRICE_USD,
   REFUND_DAYS,
   TRIAL_DAYS,
 } from '../lib/pricing';
+import { softwareApplication } from '../lib/schema';
 
 // Four everyday cases of the headline: what you do, then what your Mac does.
 const places = [
@@ -84,18 +89,41 @@ const trialStops = [
   },
 ];
 
-// What people ask before they buy, and what they asked on Reddit about how it behaves. The
-// numbers are the app's defaults; check them in the app repo when they change.
+// Only what the page has not already answered. The trial, the tax, the number of Macs and a flat
+// battery are covered by the price panel and the promises, so they are not asked again here. The
+// answers were checked against the app's source; check them again when it changes.
 const questions = [
   {
     question: 'Does macOS lock my Mac when I walk away?',
     answer:
-      'Not by itself. macOS can lock your Mac after you stop using it for a while. An Apple Watch can unlock it. But nothing in macOS notices that you left. MacAway adds that.',
+      'Not by itself. macOS can lock your Mac after you stop using it for a while. An Apple Watch can unlock it. But nothing in macOS notices that you left. MacAway does. It is a proximity lock for your Mac, which means it locks your Mac when you move away from it.',
+    more: { href: link(AUTO_LOCK_GUIDE), label: 'What macOS can do, and what it cannot' },
   },
   {
-    question: 'Is MacAway on the App Store?',
+    question: 'Do I need to install anything on my phone?',
     answer:
-      'No. You download it straight from this page, or install it with Homebrew. It is signed and checked by Apple, so macOS opens it like any other app.',
+      'No. Your Mac does all the work. You only pick which device it should follow: your iPhone, Apple Watch, AirPods or AirTag.',
+    more: { href: link(AIRTAG_PAGE), label: 'How to use an AirTag on your keys' },
+  },
+  {
+    question: 'How does it know I walked away?',
+    answer:
+      'Your Mac measures your device’s signal every second and uses the average of the last 8 readings, so one weak reading is never enough. When the average gets weaker than your limit, a countdown starts. Your Mac locks at the end, unless your device comes closer again first. You choose the limit and the wait.',
+  },
+  {
+    question: 'Can a phone left on my desk unlock my Mac?',
+    answer:
+      'No. Unlocking is off until you turn it on. Even then, a device has to leave and come back first, and a phone on your desk never left. MacAway tries once per lock. If the password does not work, it stops and tells you. The one thing it cannot know is who is carrying your phone.',
+  },
+  {
+    question: 'Does unlocking work if my Mac goes to sleep?',
+    answer:
+      'Not while it sleeps, because a sleeping Mac can’t hear your phone. Turn on Caffeine to keep your Mac awake while it is locked.',
+  },
+  {
+    question: 'Does it work with an Android phone?',
+    answer: 'Not yet. Today MacAway follows only Apple devices. Want it on Android? Write to',
+    endsWithEmail: true,
   },
   {
     question: 'Is MacAway safe?',
@@ -103,52 +131,9 @@ const questions = [
       'To lock your Mac, it needs only Bluetooth. Any other permission is for an extra you turn on yourself. Unlocking is off until you turn it on, and then your password stays in your Mac’s keychain. The only thing MacAway contacts is its own update feed, and nothing about you or your devices is sent. You can check that yourself with a free firewall such as LuLu.',
   },
   {
-    question: 'Do I need to install anything on my phone?',
+    question: 'Is MacAway on the App Store?',
     answer:
-      'No. There is nothing to install and nothing to set up. Your Mac does all the work. You only pick which device it should follow: your iPhone, Apple Watch, AirPods or AirTag.',
-  },
-  {
-    question: 'How does it know I walked away?',
-    answer:
-      'Never from one reading. It averages the last 8 readings, about 8 seconds. When that average gets weaker than your limit, a countdown starts. Your Mac locks at the end, unless your device comes back 10 dB stronger first. Normal mode uses −80 dBm and 15 seconds, and you can change both. A device next to you reads −40 to −60 dBm, so its usual ups and downs don’t come close.',
-  },
-  {
-    question: 'What if my phone’s battery dies?',
-    answer:
-      'After 30 seconds with no signal, it counts as gone, and your Mac locks after the wait you set. If your Mac’s own Bluetooth is off, MacAway can’t see anything, so it doesn’t lock. The menu then says Not protected.',
-  },
-  {
-    question: 'Can a phone left on my desk unlock my Mac?',
-    answer:
-      'No. Unlocking is off until you turn it on. Even then, MacAway types your password only when one of your devices left while your Mac was locked and came back, none is still away, the last 5 readings average −60 dBm or stronger, and your own account is on the screen. A phone on your desk never left. It tries once per lock, and if the password doesn’t work, it stops and tells you. The one thing it can’t know is who is carrying your phone.',
-  },
-  {
-    question: 'Does unlocking work if my Mac goes to sleep?',
-    answer:
-      'Not while it sleeps, because a sleeping Mac can’t hear your phone. While unlocking is on, locking never puts your Mac to sleep, but macOS may later. Caffeine keeps it awake while it is locked, and can keep the screen on so you see it unlock.',
-  },
-  {
-    question: 'Does it work with the lid closed on an external display?',
-    answer: 'Yes, the same as with the lid open.',
-  },
-  {
-    question: 'Does it work with an Android phone?',
-    answer:
-      'Not yet. Today MacAway only follows Apple devices, like an iPhone, Apple Watch, AirPods or an AirTag. Want it on Android? Write to',
-    endsWithEmail: true,
-  },
-  {
-    question: `What happens after the ${TRIAL_DAYS} free days?`,
-    answer: `MacAway stops locking and tells you. Buy it once for ${PRICE} to keep it. Until ${CHRISTMAS.until} it costs ${CHRISTMAS_PRICE}. Nothing renews, so there is nothing to cancel.`,
-  },
-  {
-    question: 'Is tax included in the price?',
-    answer:
-      'Yes. No tax is added at checkout. It comes out of the price on this page, not on top of it. Checkout may show the price in your own currency, converted at Stripe’s rate. You can switch to US dollars there.',
-  },
-  {
-    question: 'Can I use it on more than one Mac?',
-    answer: 'Yes. One purchase covers all your Macs.',
+      'No. You download it straight from this page, or install it with Homebrew. It is signed and checked by Apple, so macOS opens it like any other app.',
   },
 ];
 
@@ -219,30 +204,13 @@ const promises = [
     line: 'A flat battery, or a phone left at home, counts as you walking away. It then tells you why it locked.',
   },
 ];
-
-// Lets a search engine read the price and the platform as values rather than out of the prose.
-// Built from pricing.ts for the same reason llms.txt is: one price, one place.
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'MacAway',
-  applicationCategory: 'SecurityApplication',
-  operatingSystem: 'macOS 13 or later',
-  ...(APP_VERSION && { softwareVersion: APP_VERSION }),
-  url: 'https://macaway.app/',
-  offers: {
-    '@type': 'Offer',
-    price: PRICE_USD,
-    priceCurrency: 'USD',
-  },
-};
 ---
 
 <Base
   title="MacAway: lock your Mac automatically when you walk away"
   description={`Your Mac locks when you walk away with your iPhone, Apple Watch, AirPods or AirTag. It can unlock when you return. No app on your phone. ${TRIAL_DAYS} days free.`}
 >
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(softwareApplication)} />
 
   <Hero />
 
@@ -509,6 +477,14 @@ const structuredData = {
                   <>
                     {' '}
                     <CopyEmail />
+                  </>
+                )}
+                {faq.more && (
+                  <>
+                    {' '}
+                    <a class="text-link" href={faq.more.href}>
+                      {faq.more.label} &rarr;
+                    </a>
                   </>
                 )}
               </p>

@@ -1,0 +1,289 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { AIRTAG_PAGE, link } from '../../lib/links';
+import { APP_VERSION, PRICE, REFUND_DAYS, TRIAL_DAYS } from '../../lib/pricing';
+import { softwareApplication } from '../../lib/schema';
+
+// Every fact about Near Lock was read at its source on this date. The sources are linked under the
+// table, with more in docs/seo.md. Read them again before changing the date. Near Lock's maker has never said that it ended, so the page must not
+// say so either: it says what anyone can check.
+// No other app is named here, on purpose (see CLAUDE.md).
+const checked = '30 December 2026';
+
+const nearLockSources = [
+  { href: 'https://nearlock.me/features.php', label: 'its features page' },
+  { href: 'https://nearlock.me/problems.php', label: 'its note about macOS Catalina' },
+  { href: 'https://apps.apple.com/us/app/near-lock/id886882252', label: 'its App Store page' },
+];
+
+const rows = [
+  { what: 'Locks when you walk away', nearLock: 'Yes', macAway: 'Yes' },
+  { what: 'Unlocks when you come back', nearLock: 'Yes', macAway: 'Yes, once you turn it on' },
+  {
+    what: 'What you carry',
+    nearLock: 'Your iPhone, with the Near Lock app running on it',
+    macAway: 'An iPhone, Apple Watch, AirPods or AirTag, or several of them. No app on any of them',
+  },
+  {
+    what: 'What it does by itself',
+    nearLock: 'Can keep your Mac unlocked on a Wi-Fi network you choose',
+    macAway: 'Can switch modes by the time of day or by Wi-Fi network',
+  },
+  {
+    what: 'What it tells you',
+    nearLock: 'Sends notifications to your iPhone, and lists past logins',
+    macAway: 'Shows why it locked, after a lock that looks wrong',
+  },
+  {
+    what: 'Extras',
+    nearLock:
+      'Lock and unlock from its Apple Watch app, unlock with Touch ID or a double knock on your iPhone, copy text between iPhone and Mac, pause music, take a photo after a wrong password',
+    macAway:
+      'Can keep your Mac awake, and does not lock while you use it from another computer. It has none of Near Lock’s extras',
+  },
+  {
+    what: 'macOS',
+    nearLock: 'OS X Mavericks or later, with problems on macOS Catalina',
+    macAway: 'macOS 13 or later',
+  },
+  {
+    what: 'Price',
+    nearLock: 'Free to try. Working in the background was a paid upgrade',
+    macAway: `Free for ${TRIAL_DAYS} days, then ${PRICE} once`,
+  },
+  {
+    what: 'Updates',
+    nearLock: 'The iPhone app was last updated on 12 December 2018',
+    macAway: `Still updated${APP_VERSION ? `. The newest version is ${APP_VERSION}` : ''}`,
+  },
+  {
+    what: 'Where you get it',
+    nearLock: 'The iPhone app is on the App Store. The Mac download on its site gives an error',
+    macAway: 'From this site or with Homebrew. It is not on the App Store',
+  },
+];
+---
+
+<Guide
+  title="Near Lock for Mac: what happened, and an alternative"
+  description={`Near Lock's Mac download gave an error when I tried it. MacAway also locks your Mac when you walk away, with no app on your phone. ${TRIAL_DAYS} days free.`}
+  heading="A Near Lock alternative for your Mac"
+  checked={checked}
+  downloadPlace="near-lock-top"
+>
+  <Fragment slot="lede">
+    Near Lock locked your Mac when you walked away with your iPhone. Its iPhone app was last updated
+    in 2018, and the Mac download on its site gave an error when I tried it. MacAway does the same main
+    job, and needs no app on your phone.
+  </Fragment>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(softwareApplication)} />
+
+  <section>
+    <h2>What happened to Near Lock</h2>
+    <p>
+      Near Lock was a proximity lock. It came as an app for your Mac and an app for your iPhone. Your
+      Mac locked when you walked away with the phone, and unlocked when you came back.
+    </p>
+    <p>
+      Then came macOS Catalina, in 2019. A note on Near Lock&rsquo;s site says the app had
+      &ldquo;major issues connecting in the background&rdquo; and that a new version would follow.
+      The App Store still has the version from December 2018.
+    </p>
+    <p>
+      I tried the Mac download on {checked}, and it gave an error. I found no message from its maker
+      that Near Lock has ended.
+    </p>
+  </section>
+
+  <section>
+    <h2>Near Lock and MacAway compared</h2>
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <td role="cell"></td>
+          <th role="columnheader" scope="col">Near Lock</th>
+          <th role="columnheader" scope="col">MacAway</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          rows.map((row) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">
+                {row.what}
+              </th>
+              <td role="cell" data-app="Near Lock">{row.nearLock}</td>
+              <td role="cell" data-app="MacAway">{row.macAway}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="sources">
+      The facts about Near Lock come from{' '}
+      {
+        nearLockSources.map((source, i) => (
+          <>
+            {i > 0 && (i === nearLockSources.length - 1 ? ' and ' : ', ')}
+            <a href={source.href} target="_blank" rel="noopener">
+              {source.label}
+            </a>
+          </>
+        ))
+      }. MacAway is a separate app, with no link to Near Lock or its maker.
+    </p>
+  </section>
+
+  <section>
+    <h2>What is different with MacAway</h2>
+    <ul>
+      <li>
+        <strong>Nothing to install on your phone.</strong> Your Mac follows the Bluetooth signal of
+        a device you already carry.
+      </li>
+      <li>
+        <strong>You can leave your phone out of it.</strong> MacAway can follow your Apple Watch,
+        your AirPods, or <a href={link(AIRTAG_PAGE)}>an AirTag on your keys</a>.
+      </li>
+      <li>
+        <strong>It can follow several devices.</strong> Your Mac locks when any of them leaves.
+      </li>
+      <li>
+        <strong>It can switch modes for you.</strong> For example, Strict from 9 to 5 and Normal the
+        rest of the day.
+      </li>
+      <li>
+        <strong>It shows why it locked.</strong> After a lock that looks wrong, you see the reading
+        that caused it, and MacAway offers to lock less easily.
+      </li>
+      <li>
+        <strong>It works without the internet.</strong> There is no account. The only thing MacAway
+        contacts is its own update feed.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Move from Near Lock to MacAway</h2>
+    <ol>
+      <li>
+        If Near Lock is still on your Mac, quit it. Two apps should not lock and unlock the same Mac.
+      </li>
+      <li>Download MacAway, open it, and allow Bluetooth when macOS asks.</li>
+      <li>
+        Pick your iPhone, or anything else you always carry. It has to be on the same Apple ID as
+        your Mac.
+      </li>
+      <li>Walk away once and see when your Mac locks. You can change the distance and the wait.</li>
+      <li>
+        If you want it to unlock too, turn on <strong>Unlock when I come back</strong> in the gear
+        menu. MacAway asks for your Mac&rsquo;s password and keeps it in your Mac&rsquo;s keychain.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Price and what you need</h2>
+    <ul>
+      <li>macOS 13 or later, on a Mac with Apple silicon or Intel.</li>
+      <li>An iPhone, Apple Watch, AirPods or AirTag on the same Apple ID as your Mac.</li>
+      <li>
+        MacAway is free for {TRIAL_DAYS} days, and you need no card. After that it costs {PRICE} once,
+        tax included, for all your Macs. You can get a full refund within {REFUND_DAYS} days.
+      </li>
+      <li>
+        MacAway is not on the App Store. It is signed and checked by Apple, so macOS opens it like
+        any other app.
+      </li>
+    </ul>
+    <div class="cta">
+      <DownloadButton place="near-lock" />
+      <a class="text-link" href={link('#pricing')}>See the price</a>
+    </div>
+  </section>
+</Guide>
+
+<style>
+  table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  th,
+  td {
+    width: 37%;
+    padding: 0.85rem 1.25rem 0.85rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr > :first-child {
+    width: 26%;
+  }
+
+  tr > :last-child {
+    padding-right: 0;
+  }
+
+  th {
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  tbody tr:last-child {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .sources {
+    font-size: 0.875rem;
+  }
+
+  p a,
+  li a {
+    color: var(--green-deep);
+    text-underline-offset: 3px;
+  }
+
+  /* On a phone each row becomes its label over two columns, each with its app's name. The roles in
+     the markup keep it a table for a screen reader. */
+  @media (max-width: 639px) {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1.25rem;
+      padding-block: 0.9rem;
+    }
+
+    tbody th,
+    tbody td,
+    tr > :first-child {
+      width: auto;
+      padding: 0;
+    }
+
+    tbody th {
+      grid-column: 1 / -1;
+    }
+
+    td::before {
+      content: attr(data-app);
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-faint);
+    }
+  }
+</style>

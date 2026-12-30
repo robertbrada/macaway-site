@@ -1,15 +1,20 @@
 ---
 import CopyEmail from './CopyEmail.astro';
-import { link } from '../lib/links';
+import { AIRTAG_PAGE, AUTO_LOCK_GUIDE, link, NEAR_LOCK_PAGE } from '../lib/links';
 ---
 
 <footer>
   <div class="wrap inner">
+    <nav class="guides" aria-label="Guides">
+      <a href={link('how-to-lock-your-mac/')}>How to lock your Mac</a>
+      <a href={link(AUTO_LOCK_GUIDE)}>Lock it when you walk away</a>
+      <a href={link(AIRTAG_PAGE)}>Lock it with an AirTag</a>
+      <a href={link(NEAR_LOCK_PAGE)}>Near Lock alternative</a>
+    </nav>
     <span>MacAway &middot; a menu bar app for the Mac</span>
     <div class="ends">
       <CopyEmail />
       <nav aria-label="Secondary">
-        <a href={link('how-to-lock-your-mac/')}>How to lock your Mac</a>
         <a href={link('privacy/')}>Privacy</a>
         <a href={link('terms/')}>Terms</a>
         <span>&copy; {new Date().getFullYear()}</span>
@@ -56,6 +61,14 @@ import { link } from '../lib/links';
   nav {
     display: flex;
     gap: 1.25rem;
+  }
+
+  /* A row of its own over the rest, so the pages to read stay apart from the small print. */
+  .guides {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
   nav a {

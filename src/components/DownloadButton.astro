@@ -15,7 +15,17 @@ interface Props {
   label?: string;
   small?: boolean;
   /** Which button this is, so the click event says which one was pressed. */
-  place?: 'header' | 'hero' | 'pricing' | 'thanks' | 'guide';
+  place?:
+    | 'header'
+    | 'hero'
+    | 'pricing'
+    | 'thanks'
+    | 'guide'
+    | 'auto-lock'
+    | 'airtag'
+    | 'airtag-top'
+    | 'near-lock'
+    | 'near-lock-top';
   /** `false` shows a touch screen nothing: the header's fixed bar has no room for the button. */
   showOnTouch?: boolean;
   /** A line under it on a touch screen, for what the button cannot say. */

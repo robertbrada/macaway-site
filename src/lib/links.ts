@@ -10,6 +10,11 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
  */
 export const link = (path: string) => `${base}/${path}`;
 
+/** The pages people find through a search. Several pages link to each of them. */
+export const AUTO_LOCK_GUIDE = 'guides/automatically-lock-your-mac-when-you-walk-away/';
+export const AIRTAG_PAGE = 'lock-mac-with-airtag/';
+export const NEAR_LOCK_PAGE = 'alternatives/near-lock/';
+
 /**
  * Where people write in, through Cloudflare Email Routing. Five places point at it, including
  * `/lost-key`, so a buyer who loses their key has nowhere else to go if it stops forwarding.

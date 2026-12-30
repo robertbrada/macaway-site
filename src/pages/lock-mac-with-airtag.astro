@@ -1,0 +1,108 @@
+---
+import Guide from '../layouts/Guide.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { AUTO_LOCK_GUIDE, link } from '../lib/links';
+import { PRICE, TRIAL_DAYS } from '../lib/pricing';
+
+// Tested: an AirTag answers the app's signal readings like a phone (V19 in the app's
+// docs/hardware-findings.md). One locked the owner's Mac on 23 December 2026 and unlocked it on
+// 30 December 2026. Nobody has measured what following it does to its battery, so the page does not
+// mention that.
+---
+
+<Guide
+  title="Lock your Mac with an AirTag on your keys"
+  description="Put an AirTag on your keys, and MacAway locks your Mac when you walk away with them. How to set it up, and when an AirTag is the right choice."
+  heading="Lock your Mac with an AirTag"
+  downloadPlace="airtag-top"
+>
+  <Fragment slot="lede">
+    macOS cannot use an AirTag to lock your Mac, but MacAway can. Put the AirTag on your keys. When
+    you walk away with them, your Mac locks.
+  </Fragment>
+
+  <section>
+    <h2>How it works</h2>
+    <p>
+      An AirTag sends a Bluetooth signal. MacAway runs on your Mac and measures how strong that
+      signal is. When you walk away with your keys, the signal gets weak. After a short wait, your Mac
+      locks.
+    </p>
+    <p>
+      It does not look up where the AirTag is. It only measures the signal, and the readings stay
+      on your Mac. There is nothing to install on the AirTag.
+    </p>
+    <p>
+      If the AirTag&rsquo;s battery runs out, your Mac locks. No signal counts as you walking away.
+    </p>
+  </section>
+
+  <section>
+    <h2>When an AirTag is a good choice</h2>
+    <ul>
+      <li>Your phone often stays on your desk, for example to charge.</li>
+      <li>You do not wear an Apple Watch.</li>
+      <li>Your keys, your badge or your bag go with you every time you get up.</li>
+    </ul>
+    <p>
+      If your keys stay in a drawer or in your coat,{' '}
+      <a href={link(AUTO_LOCK_GUIDE)}>follow your phone, watch or AirPods</a> instead. An AirTag that
+      stays at your desk cannot tell your Mac that you left.
+    </p>
+    <p>
+      You can also follow both, your iPhone and the AirTag. Your Mac then locks when either of them
+      leaves.
+    </p>
+  </section>
+
+  <section>
+    <h2>Set it up</h2>
+    <ol>
+      <li>
+        Use an AirTag of your own, on the same Apple ID as your Mac. That is the Apple ID your iPhone
+        had when you set the AirTag up.
+      </li>
+      <li>Download MacAway, open it, and allow Bluetooth when macOS asks.</li>
+      <li>
+        Hold the AirTag near your Mac and pick it from the list. The device with the strongest signal
+        is at the top.
+      </li>
+      <li>Put the AirTag on your keys, walk away, and see when your Mac locks.</li>
+      <li>
+        If it locks too soon or too late, change the distance or the wait. Normal mode locks later,
+        Strict sooner.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Unlock with an AirTag</h2>
+    <p>
+      MacAway can also unlock your Mac when your keys come back and are close to it. This is off
+      until you turn it on in the gear menu.
+    </p>
+    <p>
+      MacAway cannot know who carries the keys. If other people use them, leave unlocking off. Your
+      Mac still locks when the keys leave.
+    </p>
+  </section>
+
+  <section>
+    <h2>Price and what you need</h2>
+    <p>
+      You need an AirTag and a Mac with macOS 13 or later. MacAway is free for {TRIAL_DAYS} days, and
+      you need no card. After that it costs {PRICE} once, tax included, for all your Macs.
+    </p>
+    <div class="cta">
+      <DownloadButton place="airtag" />
+      <a class="text-link" href={link('#features')}>See what else MacAway does</a>
+    </div>
+  </section>
+</Guide>
+
+<style>
+  p a:not(.text-link) {
+    color: var(--green-deep);
+    text-underline-offset: 3px;
+  }
+</style>

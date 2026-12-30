@@ -1,0 +1,153 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import MenuPicture from '../../components/MenuPicture.astro';
+import { AIRTAG_PAGE, link } from '../../lib/links';
+import { PRICE, TRIAL_DAYS } from '../../lib/pricing';
+
+// Read on 30 December 2026: Apple's "Lock the screen of your Mac" and "Change Lock Screen settings
+// on Mac" for macOS 27, its page on Apple Watch (support.apple.com/en-us/102442), and Microsoft's on
+// Dynamic Lock (learn.microsoft.com, "hello-feature-dynamic-lock").
+// The steps to lock a Mac by hand stay on /how-to-lock-your-mac, so the two pages answer different
+// questions.
+---
+
+<Guide
+  title="Automatically lock your Mac when you walk away"
+  description="macOS cannot lock your Mac when you walk away. Here is what its timer, hot corners and Apple Watch can do, and how an app can do the rest."
+  heading="How to lock your Mac automatically when you walk away"
+  checked="30 December 2026, in Apple’s guide for macOS 27"
+>
+  <Fragment slot="lede">
+    macOS cannot do this by itself. It can lock your Mac after a few minutes without use, but
+    nothing in it notices that you left. For that you need an app that follows something you carry.
+  </Fragment>
+
+  <section>
+    <h2>What macOS can do</h2>
+    <h3>Lock after a few minutes without use</h3>
+    <p>
+      In System Settings, open <strong>Lock Screen</strong>. You can turn the display off after a few
+      minutes and ask for the password right away. This is the closest macOS comes, and it is worth
+      turning on. But it counts minutes. Until they pass, anyone can use your Mac.
+    </p>
+    <h3>Lock from a corner of the screen</h3>
+    <p>
+      With a hot corner, you move the pointer into a corner and your Mac locks. It is quick, but you
+      have to remember it every time.
+    </p>
+    <h3>Unlock with Apple Watch</h3>
+    <p>
+      An Apple Watch can unlock your Mac when you are near. It does not lock your Mac when you walk
+      away.
+    </p>
+    <p>
+      <a class="text-link" href={link('how-to-lock-your-mac/')}>
+        How to set up each of these &rarr;
+      </a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Is there a Dynamic Lock for Mac?</h2>
+    <p>
+      Not in macOS. Dynamic Lock is a part of Windows. It locks a PC when the Bluetooth signal of a
+      paired phone gets weak. On a Mac, an app has to do that.
+    </p>
+  </section>
+
+  <section>
+    <h2>Lock your Mac with an app when you leave</h2>
+    <p>
+      Your phone and your watch send a Bluetooth signal. It gets weaker as you walk away. An app on
+      your Mac can measure it, and lock your Mac when it gets too weak. This kind of app is called a
+      proximity lock.
+    </p>
+    <p>
+      MacAway is the app I make for this. It follows an iPhone, Apple Watch, AirPods or
+      an AirTag on the same Apple ID as your Mac. You install nothing on them.
+    </p>
+    <div class="picture"><MenuPicture width={300} fill /></div>
+    <ol>
+      <li>
+        Download MacAway below, or install it with Homebrew:{' '}
+        <code>brew install --cask robertbrada/tap/macaway</code>
+      </li>
+      <li>Open it, and allow Bluetooth when macOS asks.</li>
+      <li>
+        Pick what you always carry. You can pick more than one. Your Mac locks when any of them
+        leaves.
+      </li>
+      <li>Walk away once and see when your Mac locks.</li>
+      <li>
+        If you like, turn on <strong>Unlock when I come back</strong> in the gear menu. MacAway then
+        types your password when your device comes back. The password stays in your Mac&rsquo;s
+        keychain.
+      </li>
+    </ol>
+    <p>
+      Keep the macOS timer on as well. MacAway locks your Mac when you leave. macOS locks it when you
+      stay but stop using it.
+    </p>
+  </section>
+
+  <section>
+    <h2>Choose what your Mac follows</h2>
+    <p>Pick something that leaves your desk every time you do.</p>
+    <ul>
+      <li><strong>iPhone,</strong> if it is always in your pocket.</li>
+      <li><strong>Apple Watch,</strong> if you often leave your phone on the desk.</li>
+      <li>
+        <strong>AirTag,</strong> if your keys or your bag always go with you.{' '}
+        <a href={link(AIRTAG_PAGE)}>How to lock your Mac with an AirTag</a>.
+      </li>
+      <li><strong>AirPods,</strong> if you walk around with them in.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>If it locks too soon or too late</h2>
+    <p>
+      A Bluetooth signal is not a tape measure. Walls and pockets make it weaker, so the same
+      distance can read differently in two rooms.
+    </p>
+    <p>
+      MacAway has two modes to start with. Normal lets you walk further and waits 15 seconds. Strict
+      locks from closer, after 5 seconds. You can change both numbers in each mode. After a lock that
+      looks wrong, MacAway shows the reading that caused it and offers to lock less easily.
+    </p>
+  </section>
+
+  <section>
+    <h2>Price</h2>
+    <p>
+      MacAway is free for {TRIAL_DAYS} days, and you need no card. After that it costs {PRICE} once,
+      tax included, for all your Macs. It needs macOS 13 or later.
+    </p>
+    <div class="cta">
+      <DownloadButton place="auto-lock" />
+      <a class="text-link" href={link('#features')}>See what else MacAway does</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <h3>Can my Apple Watch lock my Mac?</h3>
+    <p>
+      Not with macOS alone. MacAway can follow your watch and lock your Mac when the watch leaves.
+    </p>
+    <h3>Does it work with an Android phone?</h3>
+    <p>Not with MacAway. Today it follows only Apple devices.</p>
+  </section>
+</Guide>
+
+<style>
+  .picture {
+    margin-block: 1.75rem;
+  }
+
+  li a:not(.text-link) {
+    color: var(--green-deep);
+    text-underline-offset: 3px;
+  }
+</style>
